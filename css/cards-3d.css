@@ -1,0 +1,94 @@
+/* =========================================================================
+   ESCENARIO 3D DE ESTUDIO FOTOGRÁFICO Y TARJETAS METÁLICAS (60 FPS GPU)
+========================================================================= */
+.studio-stage {
+  background: radial-gradient(circle at 50% 0%, #ffffff 0%, #f1f3f5 62%, #e4e7ec 100%);
+}
+
+.studio-spotlight {
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 72%);
+}
+
+.card-3d-scene {
+  perspective: 1500px;
+  touch-action: none;
+}
+
+.card-3d-tilt {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.18s ease-out;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-3d-flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-3d-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* Destello diagonal metálico dinámico */
+.card-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.06) 38%,
+    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0.06) 62%,
+    transparent 82%
+  );
+  pointer-events: none;
+  transition: transform 0.2s ease-out;
+}
+
+/* Monogramas esculpidos en relieve */
+.emboss-dark {
+  background: linear-gradient(145deg, #4b5058 0%, #24272c 55%, #111316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.85)) drop-shadow(0px -1px 1px rgba(255, 255, 255, 0.16));
+}
+
+.emboss-platinum {
+  background: linear-gradient(145deg, #c2beb9 0%, #8b8782 55%, #66635f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.35)) drop-shadow(0px -1px 1px rgba(255, 255, 255, 0.5));
+}
+
+.emboss-pearl {
+  background: linear-gradient(145deg, #ffffff 0%, #e2e5ea 55%, #cbd0d8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0px 2px 3px rgba(15, 23, 42, 0.14)) drop-shadow(0px -1px 1px rgba(255, 255, 255, 0.95));
+}
+
+/* Reflejo realista en el piso del estudio */
+.floor-reflection {
+  transform: scaleY(-1);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.26) 0%, transparent 68%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.26) 0%, transparent 68%);
+  filter: blur(2px);
+  pointer-events: none;
+}

@@ -1,0 +1,23 @@
+/* =========================================================================
+   ESTILOS BASE, TIPOGRAFÍA Y SCROLLBAR
+========================================================================= */
+body {
+  background-color: #F8F9FA;
+  color: #1E242B;
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}

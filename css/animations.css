@@ -1,0 +1,17 @@
+/* =========================================================================
+   ANIMACIONES DE INTERFAZ Y ESCÁNER BIOMÉTRICO
+========================================================================= */
+@keyframes scanLine {
+  0%, 100% {
+    transform: translateY(-28px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(28px);
+    opacity: 1;
+  }
+}
+
+.biometric-scanner {
+  animation: scanLine 1.3s ease-in-out infinite;
+}

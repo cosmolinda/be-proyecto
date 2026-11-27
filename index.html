@@ -4,151 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Demo | Banco Equilibrio</title>
-  <!-- Tailwind CSS vía CDN para ejecución directa sin compilación -->
-  <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Tipografías Editoriales: Cormorant Garamond (Títulos), Manrope (Interfaz) y JetBrains Mono (Cifras) -->
+  <!-- Tailwind CSS vía CDN + Configuración personalizada -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./js/config/tailwind.config.js"></script>
+
+  <!-- Tipografías Editoriales: Cormorant Garamond, Manrope y JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Librerías ligeras CDN: SheetJS para exportar Excel (.xlsx) y QRCodeJS para QR real -->
+  <!-- Librerías ligeras CDN: SheetJS (.xlsx) y QRCodeJS -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Manrope"', 'sans-serif'],
-            serif: ['"Cormorant Garamond"', 'serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            carbon: '#121417',
-            alabaster: '#F8F9FA',
-            slateDark: '#1E242B',
-            platinum: '#9E9A95',
-            champagne: '#C5A059',
-            champagneLight: '#DFC388',
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    /* =========================================================================
-       1. ESTILOS BASE Y ESCENARIO 3D DE ESTUDIO FOTOGRÁFICO (60 FPS GPU)
-    ========================================================================= */
-    body {
-      background-color: #F8F9FA;
-      color: #1E242B;
-      font-family: 'Manrope', sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* Escenario iluminado estilo estudio fotográfico */
-    .studio-stage {
-      background: radial-gradient(circle at 50% 0%, #ffffff 0%, #f1f3f5 62%, #e4e7ec 100%);
-    }
-    .studio-spotlight {
-      background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 72%);
-    }
-
-    /* Contenedor con perspectiva 3D acelerada por hardware */
-    .card-3d-scene {
-      perspective: 1500px;
-      touch-action: none; /* Permite mover la tarjeta con el dedo sin bloquearse */
-    }
-    .card-3d-tilt {
-      width: 100%;
-      height: 100%;
-      transition: transform 0.18s ease-out;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-    .card-3d-flip {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-    .card-3d-flip.is-flipped {
-      transform: rotateY(180deg);
-    }
-    .card-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 1.25rem;
-      overflow: hidden;
-    }
-    .card-back {
-      transform: rotateY(180deg);
-    }
-
-    /* Destello diagonal metálico dinámico */
-    .card-sheen {
-      background: linear-gradient(
-        115deg,
-        transparent 18%,
-        rgba(255, 255, 255, 0.06) 38%,
-        rgba(255, 255, 255, 0.26) 50%,
-        rgba(255, 255, 255, 0.06) 62%,
-        transparent 82%
-      );
-      pointer-events: none;
-      transition: transform 0.2s ease-out;
-    }
-
-    /* Monogramas esculpidos en relieve */
-    .emboss-dark {
-      background: linear-gradient(145deg, #4b5058 0%, #24272c 55%, #111316 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.85)) drop-shadow(0px -1px 1px rgba(255, 255, 255, 0.16));
-    }
-    .emboss-platinum {
-      background: linear-gradient(145deg, #c2beb9 0%, #8b8782 55%, #66635f 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.35)) drop-shadow(0px -1px 1px rgba(255, 255, 255, 0.5));
-    }
-    .emboss-pearl {
-      background: linear-gradient(145deg, #ffffff 0%, #e2e5ea 55%, #cbd0d8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0px 2px 3px rgba(15, 23, 42, 0.14)) drop-shadow(0px -1px 1px rgba(255, 255, 255, 0.95));
-    }
-
-    /* Reflejo realista en el piso del estudio */
-    .floor-reflection {
-      transform: scaleY(-1);
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.26) 0%, transparent 68%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.26) 0%, transparent 68%);
-      filter: blur(2px);
-      pointer-events: none;
-    }
-
-    /* Animación escáner biométrico en App Mobile */
-    @keyframes scanLine {
-      0%, 100% { transform: translateY(-28px); opacity: 0.35; }
-      50% { transform: translateY(28px); opacity: 1; }
-    }
-    .biometric-scanner {
-      animation: scanLine 1.3s ease-in-out infinite;
-    }
-
-    /* Barra de desplazamiento limpia */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-  </style>
+  <!-- Hojas de estilo modulares -->
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/cards-3d.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
 </head>
 <body class="antialiased selection:bg-champagne/30 selection:text-carbon">
 
@@ -194,7 +67,7 @@
           </div>
         </div>
 
-        <!-- Enlaces Públicos (Se ocultan automáticamente al entrar a Banca en Línea) -->
+        <!-- Enlaces Públicos -->
         <nav id="web-public-links" class="hidden md:flex items-center gap-8 text-sm font-medium text-slateDark">
           <a href="#beneficios" onclick="showWebSubView('landing')" class="hover:text-champagne transition">Cuenta Corriente</a>
           <a href="#vitrina-3d" onclick="showWebSubView('landing')" class="hover:text-champagne transition">Tarjetas 3D</a>
@@ -272,7 +145,7 @@
         </div>
       </section>
 
-      <!-- VITRINA 3D ESTILO ESTUDIO FOTOGRÁFICO (3 VERSIONES INTERACTIVAS AL TACTO) -->
+      <!-- VITRINA 3D ESTILO ESTUDIO FOTOGRÁFICO -->
       <section id="vitrina-3d" class="relative py-24 studio-stage border-b border-gray-200 overflow-hidden">
         <div class="absolute inset-x-0 top-0 h-72 studio-spotlight pointer-events-none"></div>
 
@@ -285,15 +158,12 @@
             </p>
           </div>
 
-          <!-- Grid de las 3 Tarjetas Horizontales en Estudio -->
           <div class="grid lg:grid-cols-3 gap-10 items-center justify-items-center">
-
             <!-- VERSIÓN 1: BLACK SIGNATURE -->
             <div class="flex flex-col items-center w-full max-w-[360px]">
               <div class="card-3d-scene w-full aspect-[1.586/1] cursor-pointer interactive-3d-card" onclick="toggleSingleStudioCard(this)">
                 <div class="card-3d-tilt">
                   <div class="card-3d-flip studio-flip-target rounded-[20px] shadow-[0_24px_45px_-12px_rgba(0,0,0,0.45)]">
-                    <!-- Frente Black -->
                     <div class="card-face bg-gradient-to-br from-[#26292f] via-[#15171b] to-[#090a0c] p-6 text-white flex flex-col justify-between border border-white/15">
                       <div class="card-sheen absolute inset-0 z-20"></div>
                       <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
@@ -318,7 +188,6 @@
                         <span class="text-[11px] font-semibold tracking-wider uppercase" data-user-card-name>USUARIO DEMO</span>
                       </div>
                     </div>
-                    <!-- Reverso Black -->
                     <div class="card-face card-back bg-gradient-to-br from-[#1f2127] via-[#121316] to-[#08090b] text-white flex flex-col justify-between border border-white/15">
                       <div class="w-full h-9 bg-[#050607] border-y border-white/5 mt-5"></div>
                       <div class="px-6 flex items-center justify-between text-xs">
@@ -338,7 +207,6 @@
                   </div>
                 </div>
               </div>
-              <!-- Reflejo piso -->
               <div class="w-full h-10 overflow-hidden mt-1 opacity-75">
                 <div class="w-full h-20 rounded-[20px] bg-gradient-to-br from-[#26292f] via-[#15171b] to-[#090a0c] floor-reflection"></div>
               </div>
@@ -351,7 +219,6 @@
               <div class="card-3d-scene w-full aspect-[1.586/1] cursor-pointer interactive-3d-card" onclick="toggleSingleStudioCard(this)">
                 <div class="card-3d-tilt">
                   <div class="card-3d-flip studio-flip-target rounded-[20px] shadow-[0_24px_45px_-12px_rgba(0,0,0,0.32)]">
-                    <!-- Frente Platinum -->
                     <div class="card-face bg-gradient-to-br from-[#b5b1ac] via-[#88847f] to-[#5e5b57] p-6 text-white flex flex-col justify-between border border-white/30">
                       <div class="card-sheen absolute inset-0 z-20"></div>
                       <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
@@ -376,7 +243,6 @@
                         <span class="text-[11px] font-semibold tracking-wider uppercase" data-user-card-name>USUARIO DEMO</span>
                       </div>
                     </div>
-                    <!-- Reverso Platinum -->
                     <div class="card-face card-back bg-gradient-to-br from-[#6e6b67] via-[#524f4c] to-[#3a3836] text-white flex flex-col justify-between border border-white/25">
                       <div class="w-full h-9 bg-carbon mt-5"></div>
                       <div class="px-6 flex items-center justify-between text-xs">
@@ -396,7 +262,6 @@
                   </div>
                 </div>
               </div>
-              <!-- Reflejo piso -->
               <div class="w-full h-10 overflow-hidden mt-1 opacity-70">
                 <div class="w-full h-20 rounded-[20px] bg-gradient-to-br from-[#b5b1ac] via-[#88847f] to-[#5e5b57] floor-reflection"></div>
               </div>
@@ -404,15 +269,13 @@
               <span class="text-xs text-gray-500">Acabado Titanio & Platino</span>
             </div>
 
-            <!-- VERSIÓN 3: PEARL MINIMAL (COLOR REINTEGRADO) -->
+            <!-- VERSIÓN 3: PEARL MINIMAL -->
             <div class="flex flex-col items-center w-full max-w-[360px]">
               <div class="card-3d-scene w-full aspect-[1.586/1] cursor-pointer interactive-3d-card" onclick="toggleSingleStudioCard(this)">
                 <div class="card-3d-tilt">
                   <div class="card-3d-flip studio-flip-target rounded-[20px] shadow-[0_24px_45px_-12px_rgba(15,23,42,0.18)]">
-                    <!-- Frente Pearl Minimal -->
                     <div class="card-face bg-gradient-to-br from-[#ffffff] via-[#f4f5f7] to-[#e4e7ec] p-6 text-carbon flex flex-col justify-between border border-gray-300">
                       <div class="card-sheen absolute inset-0 z-20"></div>
-                      <!-- Trazos geométricos finos -->
                       <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-65" viewBox="0 0 360 226" fill="none">
                         <path d="M90 0 V130 Q90 160 120 160 H360" stroke="#C5A059" stroke-width="1.3"/>
                         <path d="M265 0 V226" stroke="#CBD5E1" stroke-width="1"/>
@@ -439,7 +302,6 @@
                         <span class="text-[11px] font-bold tracking-wider uppercase text-carbon" data-user-card-name>USUARIO DEMO</span>
                       </div>
                     </div>
-                    <!-- Reverso Pearl Minimal -->
                     <div class="card-face card-back bg-gradient-to-br from-[#f8fafc] to-[#e2e8f0] text-carbon flex flex-col justify-between border border-gray-300">
                       <div class="w-full h-9 bg-slateDark mt-5"></div>
                       <div class="px-6 flex items-center justify-between text-xs">
@@ -459,24 +321,20 @@
                   </div>
                 </div>
               </div>
-              <!-- Reflejo piso -->
               <div class="w-full h-10 overflow-hidden mt-1 opacity-65">
                 <div class="w-full h-20 rounded-[20px] bg-gradient-to-br from-[#ffffff] via-[#e2e8f0] to-[#cbd5e1] floor-reflection"></div>
               </div>
               <span class="text-sm font-bold text-carbon">Pearl Minimal</span>
               <span class="text-xs text-gray-500">Acabado Blanco Perla & Oro</span>
             </div>
-
           </div>
 
-          <!-- CONTROLES INFERIORES DE VITRINA: GIRAR TARJETAS + SOLICITAR CUENTA Y TARJETA -->
           <div class="mt-12 flex flex-col items-center text-center">
             <button onclick="flipAllStudioCards()" class="px-7 py-3.5 rounded-2xl bg-carbon text-white text-xs font-bold tracking-wide hover:bg-slateDark transition shadow-lg flex items-center gap-2.5 border border-champagne/30">
               <span>Girar Tarjetas 180°</span>
               <span class="text-champagne text-base">↻</span>
             </button>
 
-            <!-- Apartado pedido para elegir versión y crear cuenta -->
             <div class="mt-8 max-w-xl w-full bg-white/90 backdrop-blur border border-gray-200/90 rounded-3xl p-6 sm:p-8 shadow-md">
               <p class="font-serif text-xl sm:text-2xl font-bold text-carbon">
                 Elige un diseño ficticio y prueba el flujo de solicitud
@@ -531,7 +389,6 @@
               </button>
             </div>
           </div>
-          <!-- Contenedor QR Real Banner -->
           <div class="bg-white p-4 rounded-2xl text-center shrink-0 shadow-xl">
             <div id="banner-qrcode" class="w-32 h-32 flex items-center justify-center mx-auto"></div>
             <p class="text-[11px] font-bold text-carbon mt-2">Escanéame con tu celular</p>
@@ -554,7 +411,6 @@
           <h2 class="font-serif text-3xl font-bold text-carbon mt-1">Prueba la solicitud simulada</h2>
           <p class="text-xs text-gray-500 mt-1 mb-8">No ingreses datos personales. Selecciona un diseño para ver la confirmación ficticia.</p>
 
-          <!-- Simulación de selección de tarjeta sin recopilar datos personales -->
           <div id="onboarding-step-1" class="space-y-4">
             <div class="pt-4">
               <label class="block text-xs font-bold uppercase tracking-wider text-carbon mb-3">Elige un diseño ficticio</label>
@@ -587,7 +443,6 @@
             </button>
           </div>
 
-          <!-- Confirmación Exitosa -->
           <div id="onboarding-success" class="hidden text-center py-6 space-y-4">
             <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold mx-auto">✓</div>
             <h3 class="font-serif text-3xl font-bold text-carbon">Simulación completada</h3>
@@ -606,11 +461,10 @@
     </section>
 
     <!-- -----------------------------------------------------------------------
-         SUB-VISTA 1C: BANCA EN LÍNEA WEB (SIN ENLACES DE TARJETAS 3D NI APP MOBILE)
+         SUB-VISTA 1C: BANCA EN LÍNEA WEB
     ------------------------------------------------------------------------ -->
     <section id="web-portal-view" class="hidden flex-1 bg-alabaster py-10">
       <div class="max-w-7xl mx-auto px-6">
-        <!-- Pantalla 2FA Web -->
         <div id="web-2fa-gate" class="max-w-md mx-auto bg-white rounded-3xl border border-gray-200 p-8 shadow-lg my-10">
           <div class="w-12 h-12 rounded-2xl bg-carbon text-champagne flex items-center justify-center font-mono font-bold text-base mb-5">2FA</div>
           <h2 class="font-serif text-3xl font-bold text-carbon">Acceso al Simulador</h2>
@@ -633,7 +487,6 @@
           </div>
         </div>
 
-        <!-- Dashboard Privado Web -->
         <div id="web-dashboard-content" class="hidden space-y-8">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -650,9 +503,7 @@
             </div>
           </div>
 
-          <!-- Fila Superior Web: Saldo + Tarjeta con Ocultar + Transferencia Rápida -->
           <div class="grid lg:grid-cols-3 gap-6">
-            <!-- Saldo en Tiempo Real (HU-3) -->
             <div class="bg-carbon text-white rounded-3xl p-7 flex flex-col justify-between shadow-lg relative overflow-hidden">
               <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-champagne/15 blur-2xl"></div>
               <div>
@@ -671,7 +522,6 @@
               </div>
             </div>
 
-            <!-- Tarjeta Virtual Web con Función Ocultar Tarjeta -->
             <div class="bg-white rounded-3xl p-7 border border-gray-200 shadow-sm flex flex-col justify-between">
               <div class="flex items-center justify-between mb-3">
                 <h3 class="font-bold text-carbon text-sm">Tu Tarjeta Virtual</h3>
@@ -682,7 +532,6 @@
               </div>
 
               <div id="web-virtual-card-box" class="relative rounded-2xl bg-gradient-to-br from-[#26292f] via-[#15171b] to-[#090a0c] text-white p-5 transition-all duration-300 overflow-hidden">
-                <!-- Velo cuando está oculta -->
                 <div id="web-card-hidden-overlay" class="hidden absolute inset-0 z-20 bg-carbon/95 backdrop-blur-md flex flex-col items-center justify-center text-center p-4">
                   <span class="text-champagne text-lg mb-1">🔒</span>
                   <p class="text-xs font-bold text-white">Tarjeta Oculta por Privacidad</p>
@@ -700,7 +549,6 @@
               </div>
             </div>
 
-            <!-- Transferencia Rápida Web -->
             <div class="bg-white rounded-3xl p-7 border border-gray-200 shadow-sm">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="font-bold text-carbon text-sm">Transferencia Rápida</h3>
@@ -719,7 +567,6 @@
             </div>
           </div>
 
-          <!-- Configuración de Alertas Web -->
           <div class="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-4">
               <label class="flex items-center gap-2.5 text-xs font-semibold text-slateDark cursor-pointer">
@@ -734,7 +581,6 @@
             </div>
           </div>
 
-          <!-- Historial 12 Meses + Búsqueda Avanzada + Descarga Excel (.xlsx) -->
           <div class="bg-white rounded-3xl p-7 border border-gray-200 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
               <div>
@@ -756,7 +602,6 @@
               </div>
             </div>
 
-            <!-- Filtros Avanzados Web -->
             <div class="grid sm:grid-cols-4 gap-3 mb-5 p-4 rounded-2xl bg-alabaster border border-gray-200/70">
               <input id="web-search-text" oninput="renderWebMovements()" type="text" placeholder="Buscar comercio o glosa..." class="px-3.5 py-2 rounded-xl border border-gray-200 text-xs bg-white" />
               <select id="web-filter-type" onchange="renderWebMovements()" class="px-3.5 py-2 rounded-xl border border-gray-200 text-xs bg-white">
@@ -795,10 +640,9 @@
   </div>
 
   <!-- =========================================================================
-       EXPERIENCIA 2: APP MOBILE (ESTILO MERCADO PAGO + BANCA PRIVADA)
+       EXPERIENCIA 2: APP MOBILE
   ========================================================================= -->
   <div id="experience-mobile" class="hidden min-h-[calc(100vh-49px)] bg-gradient-to-b from-gray-200 to-gray-300 py-6 px-3 flex items-center justify-center">
-    <!-- Marco Smartphone (En celulares reales con ?app=1 ocupa toda la pantalla) -->
     <div id="mobile-device-frame" class="w-full max-w-[400px] h-[780px] bg-alabaster rounded-[44px] shadow-[0_25px_70px_-15px_rgba(0,0,0,0.45)] border-[10px] border-carbon relative overflow-hidden flex flex-col">
 
       <!-- Barra de Estado Superior -->
@@ -811,7 +655,7 @@
         </div>
       </div>
 
-      <!-- PANTALLA 2A: AUTENTICACIÓN BIOMÉTRICA (FACE ID / HUELLA / 2FA) -->
+      <!-- PANTALLA 2A: AUTENTICACIÓN BIOMÉTRICA -->
       <div id="mobile-lock-screen" class="flex-1 bg-carbon text-white p-7 flex flex-col justify-between relative z-20">
         <div class="mt-4">
           <div class="w-12 h-12 rounded-2xl bg-slateDark border border-champagne/40 flex items-center justify-center mb-6">
@@ -822,7 +666,6 @@
           <p class="text-xs text-gray-400 mt-1">Acceso biométrico de demostración; no se verifica tu identidad.</p>
         </div>
 
-        <!-- Animación Escáner Biométrico -->
         <div class="my-auto flex flex-col items-center text-center">
           <div class="w-28 h-28 rounded-3xl bg-slateDark/90 border border-white/10 flex items-center justify-center relative overflow-hidden mb-4">
             <div id="biometric-scan-bar" class="hidden absolute inset-x-2 h-0.5 bg-champagne shadow-[0_0_12px_#C5A059] biometric-scanner"></div>
@@ -839,7 +682,6 @@
           </div>
         </div>
 
-        <!-- Botones Face ID / Huella / 2FA -->
         <div class="space-y-2.5">
           <button onclick="triggerBiometricAuth('Face ID')" class="w-full py-3.5 rounded-2xl bg-champagne text-carbon font-bold text-xs flex items-center justify-center gap-2.5 hover:bg-champagneLight transition shadow-lg">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3H5a2 2 0 00-2 2v4m6-6h6m4 0h-4m4 0a2 2 0 012 2v4M3 15v4a2 2 0 002 2h4m12-6v4a2 2 0 01-2 2h-4M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 005 0"/></svg>
@@ -858,10 +700,9 @@
 
       <!-- PANTALLA 2B: APLICACIÓN MOBILE DESBLOQUEADA -->
       <div id="mobile-app-shell" class="hidden flex-1 flex flex-col overflow-hidden bg-alabaster">
-        <!-- Header Mobile -->
         <div class="bg-carbon text-white px-5 pt-2 pb-4 flex items-center justify-between shrink-0">
           <div class="flex items-center gap-2.5">
-            <div id="mobile-user-initials" class="w-8 h-8 rounded-full bg-champagne/20 border border-champagne text-champagne flex items-center justify-center text-xs font-bold">CV</div>
+            <div id="mobile-user-initials" class="w-8 h-8 rounded-full bg-champagne/20 border border-champagne text-champagne flex items-center justify-center text-xs font-bold">UD</div>
             <div>
               <p class="text-[11px] text-platinum leading-none" id="mobile-header-greeting">Hola, Usuario</p>
               <p class="text-xs font-bold mt-0.5">Cuenta Corriente</p>
@@ -878,12 +719,9 @@
           </div>
         </div>
 
-        <!-- CONTENIDO SCROLLEABLE DE LAS 5 PESTAÑAS -->
         <div class="flex-1 overflow-y-auto px-4 pt-3 pb-24 space-y-4">
-
           <!-- PESTAÑA 1: TU CUENTA -->
           <div id="tab-tu-cuenta" class="mobile-tab-pane space-y-4">
-            <!-- Tarjeta Saldo Principal -->
             <div class="bg-carbon text-white rounded-3xl p-5 shadow-md">
               <div class="flex items-center justify-between text-xs text-platinum">
                 <span class="font-mono">N° DEMO-0000</span>
@@ -897,7 +735,6 @@
                 <span class="text-[11px] text-gray-400">Línea disp: $2.000.000</span>
               </div>
 
-              <!-- Accesos Rápidos -->
               <div class="grid grid-cols-4 gap-2 mt-5 pt-4 border-t border-white/10 text-center">
                 <button onclick="switchMobileTab('transferir')" class="flex flex-col items-center gap-1.5">
                   <span class="w-11 h-11 rounded-2xl bg-champagne text-carbon flex items-center justify-center font-bold">⇄</span>
@@ -918,7 +755,6 @@
               </div>
             </div>
 
-            <!-- Descarga Estado de Cuenta en Excel (.xlsx) -->
             <div class="bg-white rounded-2xl p-3.5 border border-gray-200 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center font-mono font-bold text-[11px]">.XLSX</div>
@@ -937,7 +773,6 @@
               </button>
             </div>
 
-            <!-- Historial 12 Meses + Búsqueda Avanzada -->
             <div class="bg-white rounded-3xl p-4 border border-gray-200 space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="text-sm font-bold text-carbon">Movimientos (12 meses)</h3>
@@ -976,7 +811,7 @@
             </div>
           </div>
 
-          <!-- PESTAÑA 2: TARJETA (3D GIRATORIA + OCULTAR TARJETA FUNCIONAL) -->
+          <!-- PESTAÑA 2: TARJETA -->
           <div id="tab-tarjeta" class="mobile-tab-pane hidden space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="text-base font-bold text-carbon">Tu Tarjeta Virtual</h3>
@@ -987,19 +822,16 @@
               </div>
             </div>
 
-            <!-- Tarjeta 3D Interactiva al Tacto en App -->
             <div class="py-2">
               <div class="card-3d-scene w-full aspect-[1.586/1] cursor-pointer interactive-3d-card" onclick="flipMobileCard()">
                 <div class="card-3d-tilt">
                   <div id="mobile-card-3d-inner" class="card-3d-flip shadow-xl rounded-[20px]">
-                    <!-- Velo Privacidad al activar "Ocultar tarjeta" -->
                     <div id="mobile-card-hidden-overlay" class="hidden absolute inset-0 z-30 rounded-[20px] bg-carbon/95 backdrop-blur-md flex flex-col items-center justify-center text-center p-5 text-white border border-champagne/30">
                       <span class="text-2xl mb-2">🔒</span>
                       <p class="text-sm font-bold">Tarjeta Oculta</p>
                       <p class="text-[11px] text-gray-400 mt-1">Desactiva "Ocultar tarjeta" abajo para mostrar los datos</p>
                     </div>
 
-                    <!-- Frente Dinámico -->
                     <div id="mobile-card-front" class="card-face bg-gradient-to-br from-[#26292f] via-[#15171b] to-[#090a0c] p-5 text-white flex flex-col justify-between border border-white/15">
                       <div class="card-sheen absolute inset-0 z-20"></div>
                       <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
@@ -1022,7 +854,6 @@
                       </div>
                     </div>
 
-                    <!-- Reverso Dinámico -->
                     <div class="card-face card-back bg-carbon text-white flex flex-col justify-between border border-champagne/40">
                       <div class="w-full h-9 bg-black mt-4"></div>
                       <div class="px-5 space-y-2 my-auto">
@@ -1031,7 +862,7 @@
                           <p id="mcard-number" class="font-mono text-xs tracking-widest">0000 0000 0000 0001</p>
                         </div>
                         <div class="flex justify-between font-mono text-xs">
-                          <div><span class="text-[9px] text-platinum block">VENCE</span><span id="mcard-exp">11/31</span></div>
+                          <div><span class="text-[9px] text-platinum block">VENCE</span><span id="mcard-exp">00/00</span></div>
                           <div><span class="text-[9px] text-platinum block">CVV ficticio</span><span id="mcard-cvv" class="text-champagne font-bold">000</span></div>
                         </div>
                       </div>
@@ -1042,7 +873,6 @@
               </div>
             </div>
 
-            <!-- Controles Tarjeta -->
             <div class="bg-white rounded-2xl p-4 border border-gray-200 space-y-3">
               <button onclick="flipMobileCard()" class="w-full py-2.5 rounded-xl bg-carbon text-white text-xs font-semibold">
                 Girar Tarjeta 3D (Ver Datos / CVV)
@@ -1065,7 +895,6 @@
               <button onclick="openContactModal()" class="text-xs font-bold text-champagne">+ Nuevo contacto</button>
             </div>
 
-            <!-- Contactos Frecuentes -->
             <div class="bg-white rounded-2xl p-3.5 border border-gray-200">
               <div class="flex items-center justify-between mb-2.5">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Contactos Frecuentes</span>
@@ -1074,7 +903,6 @@
               <div id="mobile-contacts-carousel" class="flex gap-3 overflow-x-auto pb-1"></div>
             </div>
 
-            <!-- Formulario Transferencia -->
             <div class="bg-white rounded-3xl p-4 border border-gray-200 space-y-3">
               <div class="grid grid-cols-2 gap-1.5 p-1 bg-alabaster rounded-xl border border-gray-200">
                 <button id="btn-tx-third" onclick="setTransferMode('third')" class="py-2 rounded-lg text-xs font-bold bg-carbon text-white transition">A Terceros (2FA)</button>
@@ -1172,7 +1000,7 @@
           </div>
         </div>
 
-        <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA (5 PESTAÑAS) -->
+        <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA -->
         <nav class="bg-white border-t border-gray-200 px-2 py-2 grid grid-cols-5 items-center text-center shrink-0 z-20">
           <button onclick="switchMobileTab('tu-cuenta')" class="mobile-nav-btn flex flex-col items-center gap-1 text-carbon font-bold" data-tab="tu-cuenta">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -1200,26 +1028,24 @@
   </div>
 
   <!-- =========================================================================
-       MODALES GLOBALES (QR REAL PARA CELULAR, 2FA, COMPROBANTE, CONTACTOS)
+       MODALES GLOBALES
   ========================================================================= -->
 
-  <!-- Modal Descarga tu App Mobile con QR Real Configurable -->
+  <!-- Modal QR Real -->
   <div id="modal-download-app" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-7 relative shadow-2xl">
       <button onclick="closeModal('modal-download-app')" class="absolute top-5 right-5 text-gray-400 hover:text-carbon font-bold">✕</button>
       <span class="text-[11px] font-bold uppercase tracking-widest text-champagne">Banca Móvil Equilibrio</span>
       <h3 class="font-serif text-2xl font-bold text-carbon mt-1">Abre la App en tu Celular</h3>
       <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
-        Escanea este código QR con la cámara de cualquier teléfono. Si usas Live Server en VS Code, reemplaza <code>localhost</code> por tu IP local (ej. <code>192.168.1.40:5500</code>) para abrirlo desde tu celular.
+        Escanea este código QR con la cámara de tu teléfono para abrir directamente la versión móvil en GitHub Pages.
       </p>
 
-      <!-- QR Real Generado -->
       <div class="my-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-alabaster border border-gray-200">
         <div id="modal-qrcode" class="bg-white p-3 rounded-xl shadow-xs"></div>
         <span class="text-[10px] font-mono text-gray-500 mt-2">Escanea con iOS o Android</span>
       </div>
 
-      <!-- URL Editable del QR -->
       <div class="mb-4">
         <label class="block text-[10px] font-bold uppercase text-gray-400 mb-1">Enlace codificado en el QR</label>
         <div class="flex gap-2">
@@ -1234,7 +1060,7 @@
     </div>
   </div>
 
-  <!-- Modal Confirmación 2FA Transferencia a Terceros -->
+  <!-- Modal Confirmación 2FA Transferencia -->
   <div id="modal-transfer-2fa" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 relative shadow-2xl">
       <button onclick="closeModal('modal-transfer-2fa')" class="absolute top-4 right-4 text-gray-400 hover:text-carbon font-bold">✕</button>
@@ -1250,7 +1076,7 @@
     </div>
   </div>
 
-  <!-- Modal Comprobante de Transferencia Compartible -->
+  <!-- Modal Comprobante -->
   <div id="modal-receipt" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 relative shadow-2xl border border-gray-200">
       <button onclick="closeModal('modal-receipt')" class="absolute top-4 right-4 text-gray-400 hover:text-carbon font-bold">✕</button>
@@ -1271,12 +1097,12 @@
     </div>
   </div>
 
-  <!-- Modal Nuevo Contacto Frecuente -->
+  <!-- Modal Nuevo Contacto -->
   <div id="modal-add-contact" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 relative shadow-2xl">
       <button onclick="closeModal('modal-add-contact')" class="absolute top-4 right-4 text-gray-400 hover:text-carbon font-bold">✕</button>
       <h3 class="font-serif text-2xl font-bold text-carbon mb-1">Nuevo Contacto Frecuente</h3>
-      <p class="text-xs text-amber-800 mb-4">Prueba solo con datos inventados; no ingreses nombres ni cuentas reales. No se envían a un servidor y se descartan al recargar la página.</p>
+      <p class="text-xs text-amber-800 mb-4">Prueba solo con datos inventados; no ingreses nombres ni cuentas reales. Se descartan al recargar la página.</p>
       <div class="space-y-3 text-xs">
         <input id="new-contact-name" type="text" placeholder="Nombre de ejemplo" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200" />
         <select id="new-contact-bank" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white">
@@ -1303,836 +1129,7 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       JAVASCRIPT MODULAR Y COMENTADO EN ESPAÑOL
-  ========================================================================= -->
-  <script>
-    // =========================================================================
-    // 1. SERVICIO DE API REST SIMULADO (Latencia < 2 segundos)
-    // =========================================================================
-    const BankingApiService = {
-      latency: 180,
-      state: {
-        userName: 'Usuario Demo',
-        userRut: 'DEMO-0000',
-        selectedCardIndex: 0,
-        balance: 4850900,
-        hideBalance: false,
-        hideCard: false,
-        alerts: {
-          notifyTransactions: true,
-          minBalanceThreshold: 500000
-        },
-        ownAccounts: [
-          { id: 'own-1', name: 'Cuenta Vista Demo (Propia)', bank: 'Banco Demo', account: 'DEMO-0001', isOwn: true },
-          { id: 'own-2', name: 'Cuenta Ahorro Demo (Propia)', bank: 'Banco Demo', account: 'DEMO-0002', isOwn: true }
-        ],
-        contacts: [
-          { id: 'c-1', name: 'Contacto Demo 1', initials: 'CD', bank: 'Banco de Ejemplo', account: '00-000-00000-1', isOwn: false },
-          { id: 'c-2', name: 'Contacto Demo 2', initials: 'CD', bank: 'Banco de Ejemplo', account: '00-000-00000-2', isOwn: false },
-          { id: 'c-3', name: 'Contacto Demo 3', initials: 'CD', bank: 'Banco de Ejemplo', account: '00000000', isOwn: false },
-          { id: 'c-4', name: 'Comercio Demo', initials: 'CD', bank: 'Banco Demo', account: 'DEMO-0003', isOwn: false }
-        ],
-        movements: [
-          { id: 'm-01', date: '2026-11-24', month: '2026-11', desc: 'Abono Remuneración Noviembre', category: 'Sueldo', amount: 2650000, type: 'in' },
-          { id: 'm-02', date: '2026-11-20', month: '2026-11', desc: 'Transferencia a Contacto Demo 1', category: 'Transferencia', amount: 120000, type: 'out' },
-          { id: 'm-03', date: '2026-11-12', month: '2026-11', desc: 'Supermercado Jumbo Las Condes', category: 'Alimentación', amount: 89450, type: 'out' },
-          { id: 'm-04', date: '2026-10-25', month: '2026-10', desc: 'Abono Remuneración Octubre', category: 'Sueldo', amount: 2650000, type: 'in' },
-          { id: 'm-05', date: '2026-10-15', month: '2026-10', desc: 'Pago Arriendo Inmobiliaria Parque', category: 'Vivienda', amount: 780000, type: 'out' },
-          { id: 'm-06', date: '2026-10-04', month: '2026-10', desc: 'LATAM Airlines - Pasaje Nacional', category: 'Viajes', amount: 145900, type: 'out' },
-          { id: 'm-07', date: '2026-09-25', month: '2026-09', desc: 'Abono Remuneración Septiembre', category: 'Sueldo', amount: 2650000, type: 'in' },
-          { id: 'm-08', date: '2026-09-14', month: '2026-09', desc: 'Restaurante BordeRío', category: 'Gastronomía', amount: 68500, type: 'out' },
-          { id: 'm-09', date: '2026-08-25', month: '2026-08', desc: 'Abono Remuneración Agosto', category: 'Sueldo', amount: 2580000, type: 'in' },
-          { id: 'm-10', date: '2026-08-10', month: '2026-08', desc: 'Clínica Alemana - Consulta', category: 'Salud', amount: 54000, type: 'out' },
-          { id: 'm-11', date: '2026-06-25', month: '2026-06', desc: 'Devolución Impuestos Tesorería', category: 'Abono', amount: 410000, type: 'in' },
-          { id: 'm-12', date: '2026-06-08', month: '2026-06', desc: 'Apple Store Online', category: 'Tecnología', amount: 320000, type: 'out' },
-          { id: 'm-13', date: '2026-03-22', month: '2026-03', desc: 'Pago Permiso de Circulación', category: 'Automóvil', amount: 195000, type: 'out' },
-          { id: 'm-14', date: '2026-03-05', month: '2026-03', desc: 'Transferencia recibida Contacto Demo 2', category: 'Transferencia', amount: 95000, type: 'in' },
-          { id: 'm-15', date: '2025-12-23', month: '2025-12', desc: 'Bono Anual Fin de Año', category: 'Sueldo', amount: 1200000, type: 'in' },
-          { id: 'm-16', date: '2025-12-18', month: '2025-12', desc: 'Compras Navideñas Parque Arauco', category: 'Comercio', amount: 240000, type: 'out' }
-        ]
-      },
-
-      async _simulateRest(endpoint) {
-        await new Promise(resolve => setTimeout(resolve, this.latency));
-        console.debug(`[DEMO ${endpoint}] Simulado`);
-      },
-
-      async createTransfer({ recipient, amount, memo }) {
-        await this._simulateRest('POST /api/v1/transfers');
-        if (amount > this.state.balance) throw new Error('Saldo insuficiente en Cuenta Corriente');
-        this.state.balance -= amount;
-
-        const opId = 'EQ-' + Math.floor(100000 + Math.random() * 900000);
-        const now = new Date();
-        const dateStr = now.toISOString().split('T')[0];
-
-        this.state.movements.unshift({
-          id: 'm-' + Date.now(),
-          date: dateStr,
-          month: dateStr.slice(0, 7),
-          desc: `Transferencia a ${recipient.name}${memo ? ' (' + memo + ')' : ''}`,
-          category: recipient.isOwn ? 'Cuentas Propias' : 'Transferencia',
-          amount,
-          type: 'out'
-        });
-
-        return {
-          opId,
-          date: `${dateStr} ${now.toTimeString().slice(0, 5)}`,
-          origin: 'Cuenta Demo DEMO-0000',
-          recipient,
-          amount,
-          memo: memo || 'Sin glosa'
-        };
-      },
-
-      async addContact(contact) {
-        await this._simulateRest('POST /api/v1/contacts');
-        const initials = contact.name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
-        const item = { id: 'c-' + Date.now(), initials, isOwn: false, ...contact };
-        this.state.contacts.unshift(item);
-        return item;
-      },
-
-      async deleteContact(id) {
-        await this._simulateRest(`DELETE /api/v1/contacts/${id}`);
-        this.state.contacts = this.state.contacts.filter(c => c.id !== id);
-      }
-    };
-
-    // Datos de las 3 tarjetas virtuales (Black Signature, Platinum Matte y Pearl Minimal)
-    const virtualCardsData = [
-      {
-        name: 'Black Signature',
-        bgClass: 'bg-gradient-to-br from-[#26292f] via-[#15171b] to-[#090a0c] text-white border-white/15',
-        embossClass: 'emboss-dark font-serif font-bold text-[130px] leading-none',
-        tierColor: 'text-champagne',
-        number: '0000 0000 0000 0001',
-        exp: '00/00',
-        cvv: '000'
-      },
-      {
-        name: 'Platinum Matte',
-        bgClass: 'bg-gradient-to-br from-[#b5b1ac] via-[#88847f] to-[#5e5b57] text-white border-white/30',
-        embossClass: 'emboss-platinum font-serif font-bold text-[130px] leading-none',
-        tierColor: 'text-white/90',
-        number: '0000 0000 0000 0002',
-        exp: '00/00',
-        cvv: '000'
-      },
-      {
-        name: 'Pearl Minimal',
-        bgClass: 'bg-gradient-to-br from-[#ffffff] via-[#f4f5f7] to-[#e4e7ec] text-carbon border-gray-300',
-        embossClass: 'emboss-pearl font-serif font-bold text-[130px] leading-none',
-        tierColor: 'text-champagne font-bold',
-        number: '0000 0000 0000 0003',
-        exp: '00/00',
-        cvv: '000'
-      }
-    ];
-
-    let mobileTransferMode = 'third';
-    let pendingTransfer = null;
-    let lastReceipt = null;
-
-    // Formateador de moneda chilena
-    const formatCLP = (num) => '$' + Number(num).toLocaleString('es-CL');
-
-    // =========================================================================
-    // 2. SISTEMA DE NOTIFICACIONES (TOASTS)
-    // =========================================================================
-    function showToast(title, message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const borderClass = type === 'alert' ? 'border-amber-500' : 'border-champagne';
-      el.className = `pointer-events-auto bg-carbon text-white border-l-4 ${borderClass} rounded-xl p-3.5 shadow-xl text-xs transition-all duration-300`;
-      el.innerHTML = `<p class="font-bold text-champagne">${title}</p><p class="text-gray-200 mt-0.5">${message}</p>`;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        setTimeout(() => el.remove(), 300);
-      }, 3800);
-    }
-
-    // =========================================================================
-    // 3. INTERACCIÓN 3D AL TACTO / CURSOR Y GIRO SIMULTÁNEO DE LAS 3 TARJETAS
-    // =========================================================================
-    function setupInteractive3DCards() {
-      document.querySelectorAll('.interactive-3d-card').forEach(scene => {
-        const tiltEl = scene.querySelector('.card-3d-tilt');
-        const sheenEls = scene.querySelectorAll('.card-sheen');
-
-        const handleMove = (clientX, clientY) => {
-          const rect = scene.getBoundingClientRect();
-          const x = (clientX - rect.left) / rect.width;   // 0 a 1
-          const y = (clientY - rect.top) / rect.height;   // 0 a 1
-          const rotateY = (x - 0.5) * 24;                 // Inclinación horizontal
-          const rotateX = (0.5 - y) * 20;                 // Inclinación vertical
-
-          tiltEl.style.transform = `rotateX(${rotateX.toFixed(1)}deg) rotateY(${rotateY.toFixed(1)}deg) scale3d(1.02, 1.02, 1.02)`;
-          sheenEls.forEach(s => {
-            s.style.transform = `translateX(${((x - 0.5) * 35).toFixed(1)}%)`;
-          });
-        };
-
-        const resetMove = () => {
-          tiltEl.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-          sheenEls.forEach(s => { s.style.transform = 'translateX(0%)'; });
-        };
-
-        // Eventos táctiles para celulares/tablets
-        scene.addEventListener('touchmove', (e) => {
-          if (e.touches.length > 0) {
-            handleMove(e.touches[0].clientX, e.touches[0].clientY);
-          }
-        }, { passive: true });
-        scene.addEventListener('touchend', resetMove);
-
-        // Eventos de puntero/mouse para escritorio
-        scene.addEventListener('pointermove', (e) => handleMove(e.clientX, e.clientY));
-        scene.addEventListener('pointerleave', resetMove);
-      });
-    }
-
-    // Gira una tarjeta individual al hacer clic
-    function toggleSingleStudioCard(sceneEl) {
-      const flipEl = sceneEl.querySelector('.studio-flip-target');
-      if (flipEl) flipEl.classList.toggle('is-flipped');
-    }
-
-    // Botón "Girar Tarjetas 180°": gira todas las tarjetas de la vitrina juntas
-    function flipAllStudioCards() {
-      const allCards = document.querySelectorAll('.studio-flip-target');
-      const anyNotFlipped = Array.from(allCards).some(c => !c.classList.contains('is-flipped'));
-      allCards.forEach(card => {
-        if (anyNotFlipped) card.classList.add('is-flipped');
-        else card.classList.remove('is-flipped');
-      });
-    }
-
-    // =========================================================================
-    // 4. GENERACIÓN DE CÓDIGOS QR REALES ESCANEABLES DESDE EL CELULAR
-    // =========================================================================
-    function getDefaultAppMobileUrl() {
-      const url = new URL(window.location.href);
-      url.searchParams.set('app', '1');
-      return url.toString();
-    }
-
-    function renderQRCodeInElement(elementId, urlText, size) {
-      const container = document.getElementById(elementId);
-      if (!container || typeof QRCode === 'undefined') return;
-      container.innerHTML = '';
-      new QRCode(container, {
-        text: urlText,
-        width: size,
-        height: size,
-        colorDark: '#121417',
-        colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel.M
-      });
-    }
-
-    function regenerateAllQRCodes() {
-      const inputEl = document.getElementById('qr-custom-url');
-      const targetUrl = (inputEl && inputEl.value.trim()) ? inputEl.value.trim() : getDefaultAppMobileUrl();
-      if (inputEl && !inputEl.value.trim()) inputEl.value = targetUrl;
-
-      renderQRCodeInElement('banner-qrcode', targetUrl, 120);
-      renderQRCodeInElement('modal-qrcode', targetUrl, 160);
-    }
-
-    // =========================================================================
-    // 5. NAVEGACIÓN ENTRE VISTAS WEB (OCULTA ENLACES EN BANCA EN LÍNEA)
-    // =========================================================================
-    function switchExperience(mode) {
-      const webEl = document.getElementById('experience-web');
-      const mobEl = document.getElementById('experience-mobile');
-      const btnWeb = document.getElementById('btn-mode-web');
-      const btnMob = document.getElementById('btn-mode-mobile');
-
-      if (mode === 'web') {
-        webEl.classList.remove('hidden');
-        mobEl.classList.add('hidden');
-        btnWeb.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-champagne text-carbon shadow';
-        btnMob.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-gray-300 hover:text-white';
-      } else {
-        webEl.classList.add('hidden');
-        mobEl.classList.remove('hidden');
-        btnMob.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-champagne text-carbon shadow';
-        btnWeb.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-gray-300 hover:text-white';
-      }
-    }
-
-    function showWebSubView(subView) {
-      const landing = document.getElementById('web-landing-view');
-      const onboarding = document.getElementById('web-onboarding-view');
-      const portal = document.getElementById('web-portal-view');
-
-      // Elementos de cabecera pública que desaparecen al entrar a Banca en Línea
-      const publicLinks = document.getElementById('web-public-links');
-      const btnDownload = document.getElementById('btn-header-download');
-      const btnPortal = document.getElementById('btn-web-portal');
-
-      landing.classList.add('hidden');
-      onboarding.classList.add('hidden');
-      portal.classList.add('hidden');
-
-      if (subView === 'landing') {
-        landing.classList.remove('hidden');
-        publicLinks.classList.remove('hidden');
-        btnDownload.classList.remove('hidden');
-        btnPortal.classList.remove('hidden');
-      } else if (subView === 'onboarding') {
-        onboarding.classList.remove('hidden');
-        publicLinks.classList.remove('hidden');
-        btnDownload.classList.remove('hidden');
-        btnPortal.classList.remove('hidden');
-        document.getElementById('onboarding-step-1').classList.remove('hidden');
-        document.getElementById('onboarding-success').classList.add('hidden');
-      } else if (subView === 'portal') {
-        portal.classList.remove('hidden');
-        // Ocultar Tarjetas 3D, Cuenta Corriente y Descarga App Mobile en Banca en Línea
-        publicLinks.classList.add('hidden');
-        btnDownload.classList.add('hidden');
-        btnPortal.classList.add('hidden');
-      }
-    }
-
-    // Flujo de Apertura de Cuenta y Solicitud de Tarjeta
-    function highlightOnboardingCard(index) {
-      [0, 1, 2].forEach(i => {
-        const opt = document.getElementById('ob-card-opt-' + i);
-        if (i === index) {
-          opt.className = 'cursor-pointer border-2 border-carbon bg-alabaster rounded-2xl p-3.5 flex flex-col justify-between transition shadow-sm';
-        } else {
-          opt.className = 'cursor-pointer border border-gray-200 bg-white rounded-2xl p-3.5 flex flex-col justify-between transition';
-        }
-      });
-    }
-
-    function submitAccountAndCardRequest() {
-      const chosenRadio = document.querySelector('input[name="ob-card-choice"]:checked');
-      const cardIndex = chosenRadio ? Number(chosenRadio.value) : 0;
-
-      BankingApiService.state.selectedCardIndex = cardIndex;
-
-      syncUserProfileDisplays();
-      selectMobileCard(cardIndex);
-
-      const cardName = virtualCardsData[cardIndex].name;
-      document.getElementById('onboarding-step-1').classList.add('hidden');
-      document.getElementById('onboarding-success').classList.remove('hidden');
-      document.getElementById('onboarding-summary-text').textContent =
-        `Diseño seleccionado: ${cardName}. No se creó una cuenta ni se emitió una tarjeta; este resultado solo demuestra el flujo de la interfaz.`;
-
-      showToast('Prueba completada', `Se mostró la selección ficticia ${cardName}.`);
-    }
-
-    function syncUserProfileDisplays() {
-      const { userName, userRut, selectedCardIndex } = BankingApiService.state;
-      const firstName = userName.split(' ')[0];
-      const initials = userName.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
-      const cardInfo = virtualCardsData[selectedCardIndex];
-
-      document.querySelectorAll('[data-user-card-name]').forEach(el => el.textContent = userName.toUpperCase());
-      document.querySelectorAll('[data-user-signature]').forEach(el => el.textContent = userName);
-
-      document.getElementById('web-login-user-display').value = `${userRut} · ${userName}`;
-      document.getElementById('web-welcome-title').textContent = `Hola, ${userName}`;
-      document.getElementById('mobile-lock-greeting').textContent = `Hola, ${firstName}`;
-      document.getElementById('mobile-header-greeting').textContent = `Hola, ${firstName}`;
-      document.getElementById('mobile-user-initials').textContent = initials;
-
-      document.getElementById('web-card-tier-badge').textContent = cardInfo.name;
-      document.getElementById('web-card-number-display').textContent = cardInfo.number;
-    }
-
-    // Autenticación 2FA en Banca en Línea Web
-    function verifyWeb2FA() {
-      const code = document.getElementById('web-otp-input').value.trim();
-      if (code !== '482910') {
-        showToast('Código de prueba incorrecto', 'Usa únicamente el código ficticio 482910. No ingreses claves reales.', 'alert');
-        return;
-      }
-      document.getElementById('web-2fa-gate').classList.add('hidden');
-      document.getElementById('web-dashboard-content').classList.remove('hidden');
-      refreshAllUI();
-      showToast('Simulación iniciada', 'Los datos y las operaciones de esta demo son ficticios.');
-    }
-
-    function logoutWebPortal() {
-      document.getElementById('web-2fa-gate').classList.remove('hidden');
-      document.getElementById('web-dashboard-content').classList.add('hidden');
-      showWebSubView('landing');
-    }
-
-    // =========================================================================
-    // 6. FUNCIONALIDAD DE TARJETAS EN APP & WEB ("OCULTAR TARJETA" OPERATIVO)
-    // =========================================================================
-    function toggleHideCard(isHidden) {
-      BankingApiService.state.hideCard = isHidden;
-      document.querySelectorAll('.hide-card-toggle').forEach(chk => { chk.checked = isHidden; });
-
-      const webOverlay = document.getElementById('web-card-hidden-overlay');
-      const mobOverlay = document.getElementById('mobile-card-hidden-overlay');
-
-      if (isHidden) {
-        webOverlay.classList.remove('hidden');
-        mobOverlay.classList.remove('hidden');
-        showToast('Tarjeta Oculta', 'Los datos de tu tarjeta están protegidos.');
-      } else {
-        webOverlay.classList.add('hidden');
-        mobOverlay.classList.add('hidden');
-      }
-    }
-
-    function selectMobileCard(index) {
-      const card = virtualCardsData[index];
-      const front = document.getElementById('mobile-card-front');
-      const inner = document.getElementById('mobile-card-3d-inner');
-      inner.classList.remove('is-flipped');
-
-      front.className = `card-face ${card.bgClass} p-5 flex flex-col justify-between border`;
-      document.getElementById('mcard-monogram').className = card.embossClass;
-      document.getElementById('mcard-tier-label').className = `text-[10px] ${card.tierColor} mt-0.5`;
-      document.getElementById('mcard-tier-label').textContent = card.name;
-      document.getElementById('mcard-front-digits').textContent = card.number;
-      document.getElementById('mcard-number').textContent = card.number;
-      document.getElementById('mcard-exp').textContent = card.exp;
-      document.getElementById('mcard-cvv').textContent = card.cvv;
-
-      [0, 1, 2].forEach(i => {
-        const b = document.getElementById('mcard-btn-' + i);
-        b.className = i === index
-          ? 'px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-carbon text-white'
-          : 'px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-gray-200 text-gray-700';
-      });
-    }
-
-    function flipMobileCard() {
-      if (BankingApiService.state.hideCard) {
-        showToast('Tarjeta Oculta', 'Desactiva "Ocultar tarjeta" para girarla.', 'alert');
-        return;
-      }
-      document.getElementById('mobile-card-3d-inner').classList.toggle('is-flipped');
-    }
-
-    function toggleFreezeCard(isFrozen) {
-      const inner = document.getElementById('mobile-card-3d-inner');
-      inner.style.opacity = isFrozen ? '0.45' : '1';
-      showToast(
-        isFrozen ? 'Tarjeta Congelada' : 'Tarjeta Activada',
-        isFrozen ? 'Compras bloqueadas temporalmente.' : 'Tu tarjeta virtual está operativa.'
-      );
-    }
-
-    // =========================================================================
-    // 7. APP MOBILE: BIOMETRÍA, PESTAÑAS, MOVIMIENTOS Y EXPORTACIÓN A EXCEL
-    // =========================================================================
-    function triggerBiometricAuth(method) {
-      const scanBar = document.getElementById('biometric-scan-bar');
-      const statusText = document.getElementById('biometric-status-text');
-      scanBar.classList.remove('hidden');
-      statusText.textContent = `Verificando ${method}...`;
-      statusText.className = 'text-xs text-champagne font-semibold';
-
-      setTimeout(() => {
-        scanBar.classList.add('hidden');
-        unlockMobileApp(method);
-      }, 800);
-    }
-
-    function unlockMobileApp(method) {
-      document.getElementById('mobile-lock-screen').classList.add('hidden');
-      document.getElementById('mobile-app-shell').classList.remove('hidden');
-      refreshAllUI();
-      showToast(`Acceso simulado: ${method}`, 'No se realizó una autenticación real.');
-    }
-
-    function lockMobileApp() {
-      document.getElementById('mobile-lock-screen').classList.remove('hidden');
-      document.getElementById('mobile-app-shell').classList.add('hidden');
-      document.getElementById('biometric-status-text').textContent = 'Selecciona un método de acceso simulado';
-      document.getElementById('biometric-status-text').className = 'text-xs text-gray-300';
-    }
-
-    function switchMobileTab(tabId) {
-      document.querySelectorAll('.mobile-tab-pane').forEach(p => p.classList.add('hidden'));
-      document.getElementById('tab-' + tabId).classList.remove('hidden');
-
-      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-        if (btn.dataset.tab === tabId) {
-          btn.classList.remove('text-gray-400', 'font-medium');
-          btn.classList.add('text-carbon', 'font-bold');
-        } else {
-          btn.classList.add('text-gray-400', 'font-medium');
-          btn.classList.remove('text-carbon', 'font-bold');
-        }
-      });
-    }
-
-    function toggleBalanceVisibility() {
-      BankingApiService.state.hideBalance = !BankingApiService.state.hideBalance;
-      updateBalanceDisplays();
-    }
-
-    function updateBalanceDisplays() {
-      const text = BankingApiService.state.hideBalance ? '$ •••••••' : formatCLP(BankingApiService.state.balance);
-      document.querySelectorAll('[data-balance-display]').forEach(el => { el.textContent = text; });
-      const eyeBtn = document.getElementById('web-eye-btn');
-      if (eyeBtn) eyeBtn.textContent = BankingApiService.state.hideBalance ? 'Mostrar saldo' : 'Ocultar saldo';
-    }
-
-    function filterMovementsList({ text, month, type, min, max }) {
-      return BankingApiService.state.movements.filter(m => {
-        if (month && month !== 'ALL' && m.month !== month) return false;
-        if (type && type !== 'all' && m.type !== type) return false;
-        if (min && m.amount < Number(min)) return false;
-        if (max && m.amount > Number(max)) return false;
-        if (text) {
-          const q = text.toLowerCase();
-          if (!m.desc.toLowerCase().includes(q) && !m.category.toLowerCase().includes(q) && !m.date.includes(q)) return false;
-        }
-        return true;
-      });
-    }
-
-    function renderMobileMovements() {
-      const list = document.getElementById('mobile-movements-list');
-      const filtered = filterMovementsList({
-        text: document.getElementById('mobile-search-text').value,
-        month: document.getElementById('mobile-filter-month').value,
-        type: document.getElementById('mobile-filter-type').value,
-        min: document.getElementById('mobile-filter-min').value,
-        max: document.getElementById('mobile-filter-max').value
-      });
-
-      if (!filtered.length) {
-        list.innerHTML = `<p class="text-xs text-gray-400 text-center py-6">Sin resultados para tu búsqueda.</p>`;
-        return;
-      }
-
-      list.innerHTML = filtered.map(m => `
-        <div class="py-3 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p class="text-xs font-semibold text-carbon truncate">${m.desc}</p>
-            <p class="text-[10px] font-mono text-gray-400">${m.date} · ${m.category}</p>
-          </div>
-          <span class="font-mono text-xs font-bold shrink-0 ${m.type === 'in' ? 'text-emerald-600' : 'text-carbon'}">
-            ${m.type === 'in' ? '+' : '-'}${formatCLP(m.amount)}
-          </span>
-        </div>
-      `).join('');
-    }
-
-    function renderWebMovements() {
-      const tbody = document.getElementById('web-movements-tbody');
-      const filtered = filterMovementsList({
-        text: document.getElementById('web-search-text').value,
-        month: 'ALL',
-        type: document.getElementById('web-filter-type').value,
-        min: document.getElementById('web-filter-min').value,
-        max: document.getElementById('web-filter-max').value
-      });
-
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-xs text-gray-400">Sin movimientos encontrados.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(m => `
-        <tr class="hover:bg-alabaster/80 transition">
-          <td class="py-3 px-2 text-xs text-gray-500 font-mono">${m.date}</td>
-          <td class="py-3 px-2 text-xs font-semibold text-carbon">${m.desc}</td>
-          <td class="py-3 px-2"><span class="px-2.5 py-0.5 rounded-full text-[11px] bg-gray-100 text-gray-600">${m.category}</span></td>
-          <td class="py-3 px-2 text-right font-mono text-xs font-bold ${m.type === 'in' ? 'text-emerald-600' : 'text-carbon'}">
-            ${m.type === 'in' ? '+' : '-'}${formatCLP(m.amount)}
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    // Exportación real a archivo Excel (.xlsx) mediante SheetJS
-    function handleDownloadExcel(source) {
-      const month = document.getElementById(source === 'web' ? 'web-excel-month' : 'mobile-excel-month').value;
-      const items = filterMovementsList({ month });
-
-      const rows = [
-        ['BANCO EQUILIBRIO - ESTADO DE CUENTA CORRIENTE'],
-        ['Titular', BankingApiService.state.userName, 'RUT', BankingApiService.state.userRut],
-        ['Cuenta Demo', 'DEMO-0000', 'Período', month],
-        ['Saldo Disponible', BankingApiService.state.balance],
-        [],
-        ['Fecha', 'Descripción', 'Categoría', 'Tipo', 'Monto ($)']
-      ];
-
-      items.forEach(m => {
-        rows.push([
-          m.date,
-          m.desc,
-          m.category,
-          m.type === 'in' ? 'Abono' : 'Cargo',
-          m.type === 'in' ? m.amount : -m.amount
-        ]);
-      });
-
-      const wb = XLSX.utils.book_new();
-      const ws = XLSX.utils.aoa_to_sheet(rows);
-      ws['!cols'] = [{ wch: 14 }, { wch: 42 }, { wch: 18 }, { wch: 12 }, { wch: 16 }];
-      XLSX.utils.book_append_sheet(wb, ws, 'Estado de Cuenta');
-      XLSX.writeFile(wb, `Cartola_Banco_Equilibrio_${month}.xlsx`);
-
-      showToast('Excel Descargado', `Archivo Cartola_Banco_Equilibrio_${month}.xlsx generado.`);
-    }
-
-    // =========================================================================
-    // 8. TRANSFERENCIAS, CONTACTOS FRECUENTES Y COMPROBANTES
-    // =========================================================================
-    function renderContactsUI() {
-      const { contacts, ownAccounts } = BankingApiService.state;
-
-      const carousel = document.getElementById('mobile-contacts-carousel');
-      carousel.innerHTML = contacts.map(c => `
-        <button onclick="selectContactForTransfer('${c.id}')" class="flex flex-col items-center gap-1 shrink-0 w-16 group">
-          <span class="w-11 h-11 rounded-full bg-carbon text-champagne font-bold text-xs flex items-center justify-center border border-champagne/30 group-hover:scale-105 transition">${c.initials}</span>
-          <span class="text-[10px] text-slateDark font-medium truncate w-full text-center">${c.name.split(' ')[0]}</span>
-        </button>
-      `).join('');
-
-      const mobSelect = document.getElementById('mobile-transfer-dest');
-      const listToUse = mobileTransferMode === 'own' ? ownAccounts : contacts;
-      mobSelect.innerHTML = listToUse.map(item => `<option value="${item.id}">${item.name} · ${item.bank}</option>`).join('');
-
-      const webSelect = document.getElementById('web-transfer-dest');
-      webSelect.innerHTML = [...ownAccounts, ...contacts].map(item => `<option value="${item.id}">${item.name} (${item.bank})</option>`).join('');
-
-      const manageList = document.getElementById('manage-contacts-list');
-      manageList.innerHTML = contacts.map(c => `
-        <div class="py-2.5 flex items-center justify-between">
-          <div>
-            <p class="font-bold text-carbon">${c.name}</p>
-            <p class="text-[11px] font-mono text-gray-500">${c.bank} · ${c.account}</p>
-          </div>
-          <button onclick="removeContact('${c.id}')" class="text-red-500 hover:underline font-semibold">Eliminar</button>
-        </div>
-      `).join('');
-    }
-
-    function setTransferMode(mode) {
-      mobileTransferMode = mode;
-      const btnThird = document.getElementById('btn-tx-third');
-      const btnOwn = document.getElementById('btn-tx-own');
-      if (mode === 'third') {
-        btnThird.className = 'py-2 rounded-lg text-xs font-bold bg-carbon text-white transition';
-        btnOwn.className = 'py-2 rounded-lg text-xs font-semibold text-gray-600 transition';
-      } else {
-        btnOwn.className = 'py-2 rounded-lg text-xs font-bold bg-carbon text-white transition';
-        btnThird.className = 'py-2 rounded-lg text-xs font-semibold text-gray-600 transition';
-      }
-      renderContactsUI();
-    }
-
-    function selectContactForTransfer(contactId) {
-      setTransferMode('third');
-      document.getElementById('mobile-transfer-dest').value = contactId;
-      document.getElementById('mobile-transfer-amount').focus();
-    }
-
-    function initiateTransfer(source) {
-      const destId = document.getElementById(source === 'web' ? 'web-transfer-dest' : 'mobile-transfer-dest').value;
-      const amount = Number(document.getElementById(source === 'web' ? 'web-transfer-amount' : 'mobile-transfer-amount').value);
-      const memo = document.getElementById(source === 'web' ? 'web-transfer-memo' : 'mobile-transfer-memo').value.trim();
-
-      if (!amount || amount <= 0) {
-        showToast('Monto inválido', 'Ingresa un monto mayor a $0.', 'alert');
-        return;
-      }
-      if (amount > BankingApiService.state.balance) {
-        showToast('Saldo insuficiente', 'El monto supera tu saldo disponible.', 'alert');
-        return;
-      }
-
-      const allRecipients = [...BankingApiService.state.ownAccounts, ...BankingApiService.state.contacts];
-      const recipient = allRecipients.find(r => r.id === destId);
-      pendingTransfer = { recipient, amount, memo, source };
-
-      if (recipient.isOwn) {
-        executeTransfer();
-      } else {
-        document.getElementById('modal-2fa-summary').textContent =
-          `Vas a transferir ${formatCLP(amount)} a ${recipient.name} (${recipient.bank}).`;
-        document.getElementById('modal-transfer-2fa').classList.remove('hidden');
-      }
-    }
-
-    function confirmPendingTransfer() {
-      const otp = document.getElementById('tx-otp-code').value.trim();
-      if (otp.length < 4) {
-        showToast('Clave 2FA inválida', 'Ingresa tu código dinámico.', 'alert');
-        return;
-      }
-      closeModal('modal-transfer-2fa');
-      executeTransfer();
-    }
-
-    async function executeTransfer() {
-      if (!pendingTransfer) return;
-      try {
-        const receipt = await BankingApiService.createTransfer(pendingTransfer);
-        lastReceipt = receipt;
-
-        document.getElementById(pendingTransfer.source === 'web' ? 'web-transfer-amount' : 'mobile-transfer-amount').value = '';
-        document.getElementById(pendingTransfer.source === 'web' ? 'web-transfer-memo' : 'mobile-transfer-memo').value = '';
-
-        refreshAllUI();
-        openReceiptModal(receipt);
-
-        const { notifyTransactions, minBalanceThreshold } = BankingApiService.state.alerts;
-        if (notifyTransactions) {
-          showToast('Alerta Email / SMS Enviada', `Cargo por ${formatCLP(receipt.amount)} registrado.`);
-        }
-        if (BankingApiService.state.balance < minBalanceThreshold) {
-          showToast('Alerta de Saldo Mínimo', `Tu saldo bajó de ${formatCLP(minBalanceThreshold)}.`, 'alert');
-        }
-      } catch (err) {
-        showToast('Error', err.message, 'alert');
-      } finally {
-        pendingTransfer = null;
-      }
-    }
-
-    function openReceiptModal(receipt) {
-      document.getElementById('receipt-op-id').textContent = `Operación #${receipt.opId} · ${receipt.date}`;
-      document.getElementById('receipt-details').innerHTML = `
-        <div class="flex justify-between py-1 border-b border-gray-100"><span class="text-gray-500">Monto</span><span class="font-mono font-bold text-carbon text-sm">${formatCLP(receipt.amount)}</span></div>
-        <div class="flex justify-between py-1 border-b border-gray-100"><span class="text-gray-500">Destinatario</span><span class="font-semibold text-carbon">${receipt.recipient.name}</span></div>
-        <div class="flex justify-between py-1 border-b border-gray-100"><span class="text-gray-500">Banco / Cuenta</span><span class="font-mono text-carbon">${receipt.recipient.bank} · ${receipt.recipient.account}</span></div>
-        <div class="flex justify-between py-1"><span class="text-gray-500">Glosa</span><span class="text-carbon">${receipt.memo}</span></div>
-      `;
-      document.getElementById('modal-receipt').classList.remove('hidden');
-    }
-
-    async function shareReceipt() {
-      if (!lastReceipt) return;
-      const text = `Comprobante Banco Equilibrio\nOp: #${lastReceipt.opId}\nDestinatario: ${lastReceipt.recipient.name}\nMonto: ${formatCLP(lastReceipt.amount)}`;
-      if (navigator.share) {
-        try { await navigator.share({ title: 'Comprobante Banco Equilibrio', text }); return; } catch (_) {}
-      }
-      await navigator.clipboard.writeText(text);
-      showToast('Comprobante Copiado', 'Listo para compartir por WhatsApp o Correo.');
-    }
-
-    function downloadReceiptExcel() {
-      if (!lastReceipt) return;
-      const wb = XLSX.utils.book_new();
-      const ws = XLSX.utils.aoa_to_sheet([
-        ['COMPROBANTE DE TRANSFERENCIA - BANCO EQUILIBRIO'],
-        ['Operación', lastReceipt.opId],
-        ['Fecha', lastReceipt.date],
-        ['Origen', lastReceipt.origin],
-        ['Destinatario', lastReceipt.recipient.name],
-        ['Banco', lastReceipt.recipient.bank],
-        ['Cuenta Destino', lastReceipt.recipient.account],
-        ['Monto ($)', lastReceipt.amount],
-        ['Glosa', lastReceipt.memo]
-      ]);
-      XLSX.utils.book_append_sheet(wb, ws, 'Comprobante');
-      XLSX.writeFile(wb, `Comprobante_${lastReceipt.opId}.xlsx`);
-      showToast('Comprobante Guardado', `Archivo Comprobante_${lastReceipt.opId}.xlsx descargado.`);
-    }
-
-    // Gestión de Contactos, Servicios y Alertas
-    function openContactModal() { document.getElementById('modal-add-contact').classList.remove('hidden'); }
-    function openManageContactsModal() { document.getElementById('modal-manage-contacts').classList.remove('hidden'); }
-    function openDownloadModal() {
-      regenerateAllQRCodes();
-      document.getElementById('modal-download-app').classList.remove('hidden');
-    }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-    async function saveNewContact() {
-      const name = document.getElementById('new-contact-name').value.trim();
-      const bank = document.getElementById('new-contact-bank').value;
-      const account = document.getElementById('new-contact-account').value.trim();
-      if (!name || !account) {
-        showToast('Datos incompletos', 'Ingresa nombre y número de cuenta.', 'alert');
-        return;
-      }
-      await BankingApiService.addContact({ name, bank, account });
-      document.getElementById('new-contact-name').value = '';
-      document.getElementById('new-contact-account').value = '';
-      closeModal('modal-add-contact');
-      renderContactsUI();
-      showToast('Contacto Guardado', `${name} agregado a contactos frecuentes.`);
-    }
-
-    async function removeContact(id) {
-      await BankingApiService.deleteContact(id);
-      renderContactsUI();
-      showToast('Contacto Eliminado', 'Agenda actualizada.');
-    }
-
-    async function payUtilityService(serviceName, amount) {
-      if (amount > BankingApiService.state.balance) {
-        showToast('Saldo insuficiente', 'No tienes saldo suficiente.', 'alert');
-        return;
-      }
-      const receipt = await BankingApiService.createTransfer({
-        recipient: { name: serviceName, bank: 'Convenio Servicios', account: 'Pago Automático', isOwn: true },
-        amount,
-        memo: 'Pago Servicio Digital'
-      });
-      lastReceipt = receipt;
-      refreshAllUI();
-      openReceiptModal(receipt);
-    }
-
-    function syncAlertsFromUI(txEnabled, minVal) {
-      if (txEnabled !== null) {
-        BankingApiService.state.alerts.notifyTransactions = txEnabled;
-        document.querySelectorAll('.alert-tx-toggle').forEach(el => { el.checked = txEnabled; });
-        showToast('Preferencia Guardada', txEnabled ? 'Alertas activadas.' : 'Alertas desactivadas.');
-      }
-      if (minVal !== null) {
-        BankingApiService.state.alerts.minBalanceThreshold = Number(minVal);
-        document.getElementById('web-min-balance-input').value = minVal;
-        document.getElementById('mobile-min-balance-input').value = minVal;
-      }
-    }
-
-    function saveMinBalance(source) {
-      const val = document.getElementById(source === 'web' ? 'web-min-balance-input' : 'mobile-min-balance-input').value;
-      syncAlertsFromUI(null, val);
-      showToast('Umbral Actualizado', `Te avisaremos si tu saldo baja de ${formatCLP(val)}.`);
-    }
-
-    function refreshAllUI() {
-      updateBalanceDisplays();
-      renderMobileMovements();
-      renderWebMovements();
-      renderContactsUI();
-    }
-
-    // =========================================================================
-    // 9. INICIALIZACIÓN GLOBAL (DETECTA SI SE ABRE DESDE QR EN UN CELULAR)
-    // =========================================================================
-    document.addEventListener('DOMContentLoaded', () => {
-      setupInteractive3DCards();
-      regenerateAllQRCodes();
-      refreshAllUI();
-
-      // Si el usuario escaneó el QR (?app=1), abre directamente la App Mobile a pantalla completa
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('app') === '1') {
-        switchExperience('mobile');
-        const frame = document.getElementById('mobile-device-frame');
-        const container = document.getElementById('experience-mobile');
-        container.className = 'min-h-[calc(100vh-49px)] bg-carbon flex items-stretch justify-center';
-        frame.className = 'w-full max-w-md min-h-[calc(100vh-49px)] bg-alabaster relative overflow-hidden flex flex-col';
-      }
-    });
-  </script>
+  <!-- Punto de entrada ES Module -->
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
