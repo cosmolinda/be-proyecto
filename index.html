@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demo | Banco Equilibrio</title>
+  <title>Banca Digital | Banco Equilibrio</title>
 
   <!-- Tailwind CSS vía CDN + Configuración personalizada -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,20 +26,20 @@
 <body class="antialiased selection:bg-champagne/30 selection:text-carbon">
 
   <!-- =========================================================================
-       BARRA SUPERIOR DE ENTORNO (CAMBIO ENTRE SITIO WEB Y SIMULADOR APP MOBILE)
+       BARRA SUPERIOR DE ENTORNO (CAMBIO ENTRE BANCA DIGITAL Y BANCA MÓVIL)
   ========================================================================= -->
   <div id="top-env-bar" class="sticky top-0 z-50 bg-carbon text-white border-b border-white/10 px-4 py-2.5 shadow-md">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
         <span class="inline-block w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
-        <span class="text-xs font-medium tracking-wider uppercase text-platinum">Demo pública · Simulación sin operaciones reales</span>
+        <span class="text-xs font-medium tracking-wider uppercase text-platinum">Vista previa · Datos de ejemplo, sin operaciones reales</span>
       </div>
       <div class="flex items-center bg-slateDark p-1 rounded-xl border border-white/10">
         <button id="btn-mode-web" onclick="switchExperience('web')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-champagne text-carbon shadow">
-          Sitio Demo & Simulador Web
+          Banca Digital
         </button>
         <button id="btn-mode-mobile" onclick="switchExperience('mobile')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-gray-300 hover:text-white">
-          App Mobile (Simulador)
+          Banca Móvil
         </button>
       </div>
     </div>
@@ -63,7 +63,7 @@
           </div>
           <div>
             <span class="font-serif font-bold text-xl tracking-tight text-carbon block leading-none">BANCO EQUILIBRIO</span>
-            <span class="text-[10px] text-platinum tracking-[0.22em] uppercase">Prototipo interactivo · Datos ficticios</span>
+            <span class="text-[10px] text-platinum tracking-[0.22em] uppercase">Banca Digital</span>
           </div>
         </div>
 
@@ -78,10 +78,10 @@
         <div class="flex items-center gap-3">
           <button id="btn-header-download" onclick="openDownloadModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-carbon/20 text-carbon hover:border-champagne hover:bg-champagne/10 transition">
             <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-            Abrir App Demo
+            Banca Móvil
           </button>
           <button id="btn-web-portal" onclick="showWebSubView('portal')" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-carbon text-white hover:bg-slateDark transition shadow-sm border border-champagne/30">
-            Probar Simulador
+            Ingresar
           </button>
         </div>
       </div>
@@ -97,7 +97,7 @@
         <div class="max-w-7xl mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-champagne text-xs font-medium mb-6">
-              <span>Prototipo Financiero</span>
+              <span>Banca Digital</span>
               <span>•</span>
               <span>Datos de Ejemplo</span>
             </div>
@@ -105,14 +105,14 @@
               Tu patrimonio, con la elegancia y agilidad que mereces.
             </h1>
             <p class="text-gray-300 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
-              Explora una interfaz de banca ficticia con saldo y movimientos de ejemplo, flujos de operación simulados y tarjetas metálicas en 3D.
+              Administra tus finanzas desde una experiencia digital clara: revisa movimientos, organiza tus transferencias y personaliza tu tarjeta.
             </p>
             <div class="flex flex-wrap items-center gap-4">
               <button onclick="showWebSubView('portal')" class="px-7 py-4 rounded-xl bg-champagne text-carbon font-bold text-sm hover:bg-champagneLight transition shadow-lg">
-                Probar Simulador
+                Ingresar a mi cuenta
               </button>
               <button onclick="openDownloadModal()" class="px-7 py-4 rounded-xl bg-white/10 text-white font-semibold text-sm hover:bg-white/15 border border-white/15 transition">
-                Abrir App Demo
+                Conocer la app móvil
               </button>
             </div>
           </div>
@@ -121,15 +121,15 @@
           <div class="bg-slateDark/90 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur">
             <div class="flex items-center justify-between pb-6 border-b border-white/10">
               <div>
-                <p class="text-xs text-platinum uppercase tracking-wider">Saldo ficticio de ejemplo</p>
+                <p class="text-xs text-platinum uppercase tracking-wider">Saldo disponible</p>
                 <p class="font-mono text-3xl font-bold text-white mt-1">$4.850.900</p>
               </div>
-              <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-semibold">Simulado</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-semibold">Vista previa</span>
             </div>
             <div class="grid grid-cols-3 gap-3 my-6 text-center">
               <div class="p-3 rounded-2xl bg-carbon/70 border border-white/5">
                 <p class="text-xs text-platinum">Transferencias</p>
-                <p class="text-sm font-semibold text-white mt-1">Demo</p>
+                <p class="text-sm font-semibold text-white mt-1">Disponible</p>
               </div>
               <div class="p-3 rounded-2xl bg-carbon/70 border border-white/5">
                 <p class="text-xs text-platinum">Movimientos</p>
@@ -151,7 +151,7 @@
 
         <div class="max-w-7xl mx-auto px-6 relative z-10">
           <div class="text-center max-w-2xl mx-auto mb-14">
-            <span class="text-xs font-bold uppercase tracking-[0.25em] text-champagne">Tarjetas de demostración</span>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-champagne">Diseño a tu medida</span>
             <h2 class="font-serif text-3xl sm:text-5xl font-bold text-carbon mt-2">Tus Tarjetas en 3D</h2>
             <p class="text-gray-600 mt-3 text-sm sm:text-base">
               <strong>Toca o desliza el cursor sobre cualquier tarjeta</strong> para sentir su relieve metálico y brillo diagonal, o presiona el botón inferior para girar las tres simultáneamente.
@@ -178,14 +178,14 @@
                       </div>
                       <div class="relative z-10 flex items-center gap-3.5 my-auto">
                         <div class="w-10 h-7 rounded-md bg-gradient-to-tr from-[#b8893a] via-[#f3d999] to-[#c59646] border border-amber-200/50 shrink-0"></div>
-                        <p class="font-mono text-xs sm:text-sm tracking-[0.18em] font-medium">0000 0000 0000 0001</p>
+                        <p class="font-mono text-xs sm:text-sm tracking-[0.18em] font-medium">•••• •••• •••• 4821</p>
                       </div>
                       <div class="relative z-10 flex items-end justify-between">
                         <div class="flex items-baseline gap-1.5">
                           <span class="font-bold italic text-lg leading-none">VISA</span>
                           <span class="text-[11px] italic opacity-90">Signature</span>
                         </div>
-                        <span class="text-[11px] font-semibold tracking-wider uppercase" data-user-card-name>USUARIO DEMO</span>
+                        <span class="text-[11px] font-semibold tracking-wider uppercase" data-user-card-name>VALENTINA REYES</span>
                       </div>
                     </div>
                     <div class="card-face card-back bg-gradient-to-br from-[#1f2127] via-[#121316] to-[#08090b] text-white flex flex-col justify-between border border-white/15">
@@ -193,14 +193,14 @@
                       <div class="px-6 flex items-center justify-between text-xs">
                         <div class="w-9 h-6 rounded bg-gradient-to-tr from-zinc-500 via-zinc-300 to-zinc-500 opacity-85"></div>
                         <div class="flex gap-5 font-mono">
-                          <div><span class="block text-[9px] text-gray-400">VENCE</span>00/00</div>
-                          <div><span class="block text-[9px] text-gray-400">CVV</span><span class="text-champagne font-bold">000</span></div>
+                          <div><span class="block text-[9px] text-gray-400">VENCE</span>••/••</div>
+                          <div><span class="block text-[9px] text-gray-400">CVV</span><span class="text-champagne font-bold">•••</span></div>
                         </div>
                       </div>
                       <div class="px-6 pb-5 flex items-center justify-between">
-                        <span class="text-[9px] text-gray-400">Datos de demostración</span>
+                        <span class="text-[9px] text-gray-400">Diseño de tarjeta</span>
                         <div class="w-32 h-8 rounded bg-gradient-to-r from-gray-300 via-gray-100 to-gray-300 flex items-center justify-center">
-                          <span class="font-serif italic text-carbon text-sm" data-user-signature>Usuario Demo</span>
+                          <span class="font-serif italic text-carbon text-sm" data-user-signature>Valentina Reyes</span>
                         </div>
                       </div>
                     </div>
@@ -233,14 +233,14 @@
                       </div>
                       <div class="relative z-10 flex items-center gap-3.5 my-auto">
                         <div class="w-10 h-7 rounded-md bg-gradient-to-tr from-gray-300 via-white to-gray-400 border border-white/60 shrink-0"></div>
-                        <p class="font-mono text-xs sm:text-sm tracking-[0.18em] font-medium">0000 0000 0000 0002</p>
+                        <p class="font-mono text-xs sm:text-sm tracking-[0.18em] font-medium">•••• •••• •••• 0937</p>
                       </div>
                       <div class="relative z-10 flex items-end justify-between">
                         <div class="flex items-baseline gap-1.5">
                           <span class="font-bold italic text-lg leading-none">VISA</span>
                           <span class="text-[11px] italic opacity-90">Platinum</span>
                         </div>
-                        <span class="text-[11px] font-semibold tracking-wider uppercase" data-user-card-name>USUARIO DEMO</span>
+                        <span class="text-[11px] font-semibold tracking-wider uppercase" data-user-card-name>VALENTINA REYES</span>
                       </div>
                     </div>
                     <div class="card-face card-back bg-gradient-to-br from-[#6e6b67] via-[#524f4c] to-[#3a3836] text-white flex flex-col justify-between border border-white/25">
@@ -248,14 +248,14 @@
                       <div class="px-6 flex items-center justify-between text-xs">
                         <div class="w-9 h-6 rounded bg-gradient-to-tr from-gray-300 via-white to-gray-400 opacity-90"></div>
                         <div class="flex gap-5 font-mono">
-                          <div><span class="block text-[9px] text-gray-200">VENCE</span>00/00</div>
-                          <div><span class="block text-[9px] text-gray-200">CVV</span><span class="text-champagneLight font-bold">000</span></div>
+                          <div><span class="block text-[9px] text-gray-200">VENCE</span>••/••</div>
+                          <div><span class="block text-[9px] text-gray-200">CVV</span><span class="text-champagneLight font-bold">•••</span></div>
                         </div>
                       </div>
                       <div class="px-6 pb-5 flex items-center justify-between">
-                        <span class="text-[9px] text-gray-200">Datos de demostración</span>
+                        <span class="text-[9px] text-gray-200">Diseño de tarjeta</span>
                         <div class="w-32 h-8 rounded bg-white/90 flex items-center justify-center">
-                          <span class="font-serif italic text-carbon text-sm" data-user-signature>Usuario Demo</span>
+                          <span class="font-serif italic text-carbon text-sm" data-user-signature>Valentina Reyes</span>
                         </div>
                       </div>
                     </div>
@@ -292,14 +292,14 @@
                       </div>
                       <div class="relative z-10 flex items-center gap-3.5 my-auto">
                         <div class="w-10 h-7 rounded-md bg-gradient-to-tr from-amber-200 via-yellow-100 to-amber-400 border border-amber-500/40 shrink-0"></div>
-                        <p class="font-mono text-xs sm:text-sm tracking-[0.18em] font-semibold text-carbon">0000 0000 0000 0003</p>
+                        <p class="font-mono text-xs sm:text-sm tracking-[0.18em] font-semibold text-carbon">•••• •••• •••• 6614</p>
                       </div>
                       <div class="relative z-10 flex items-end justify-between">
                         <div class="flex items-baseline gap-1.5">
                           <span class="font-bold italic text-lg leading-none text-champagne">VISA</span>
                           <span class="text-[11px] italic text-gray-600">Gold Digital</span>
                         </div>
-                        <span class="text-[11px] font-bold tracking-wider uppercase text-carbon" data-user-card-name>USUARIO DEMO</span>
+                        <span class="text-[11px] font-bold tracking-wider uppercase text-carbon" data-user-card-name>VALENTINA REYES</span>
                       </div>
                     </div>
                     <div class="card-face card-back bg-gradient-to-br from-[#f8fafc] to-[#e2e8f0] text-carbon flex flex-col justify-between border border-gray-300">
@@ -307,14 +307,14 @@
                       <div class="px-6 flex items-center justify-between text-xs">
                         <div class="w-9 h-6 rounded bg-gradient-to-tr from-amber-200 via-yellow-100 to-amber-400 border border-amber-400/50"></div>
                         <div class="flex gap-5 font-mono">
-                          <div><span class="block text-[9px] text-gray-500">VENCE</span>00/00</div>
-                          <div><span class="block text-[9px] text-gray-500">CVV</span><span class="text-champagne font-bold">000</span></div>
+                          <div><span class="block text-[9px] text-gray-500">VENCE</span>••/••</div>
+                          <div><span class="block text-[9px] text-gray-500">CVV</span><span class="text-champagne font-bold">•••</span></div>
                         </div>
                       </div>
                       <div class="px-6 pb-5 flex items-center justify-between">
-                        <span class="text-[9px] text-gray-500">Datos de demostración</span>
+                        <span class="text-[9px] text-gray-500">Diseño de tarjeta</span>
                         <div class="w-32 h-8 rounded bg-white border border-gray-200 flex items-center justify-center">
-                          <span class="font-serif italic text-carbon text-sm" data-user-signature>Usuario Demo</span>
+                          <span class="font-serif italic text-carbon text-sm" data-user-signature>Valentina Reyes</span>
                         </div>
                       </div>
                     </div>
@@ -337,13 +337,13 @@
 
             <div class="mt-8 max-w-xl w-full bg-white/90 backdrop-blur border border-gray-200/90 rounded-3xl p-6 sm:p-8 shadow-md">
               <p class="font-serif text-xl sm:text-2xl font-bold text-carbon">
-                Elige un diseño ficticio y prueba el flujo de solicitud
+                Dale un estilo propio a tu tarjeta
               </p>
               <p class="text-xs text-gray-500 mt-2 mb-5">
-                Explora una simulación interactiva y selecciona un diseño de tarjeta ficticio.
+                Selecciona el diseño que mejor va contigo.
               </p>
               <button onclick="showWebSubView('onboarding')" class="px-8 py-4 rounded-xl bg-champagne text-carbon font-bold text-xs sm:text-sm hover:bg-champagneLight transition shadow">
-                Probar solicitud simulada →
+                Personalizar tarjeta →
               </button>
             </div>
           </div>
@@ -354,19 +354,19 @@
       <section id="beneficios" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
           <div class="p-8 rounded-2xl bg-alabaster border border-gray-200/80">
-            <span class="font-mono text-xs font-bold text-champagne">01 / SIMULACIÓN</span>
+            <span class="font-mono text-xs font-bold text-champagne">01 / TUS FINANZAS</span>
             <h3 class="font-serif text-2xl font-bold text-carbon mt-2 mb-2">Control Absoluto</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">Explora un saldo y movimientos de ejemplo, prueba filtros y descarga una cartola ficticia en formato Excel (.xlsx).</p>
+            <p class="text-sm text-gray-600 leading-relaxed">Consulta movimientos, aplica filtros y descarga tu cartola en formato Excel (.xlsx).</p>
           </div>
           <div class="p-8 rounded-2xl bg-alabaster border border-gray-200/80">
-            <span class="font-mono text-xs font-bold text-champagne">02 / FLUJOS DE DEMO</span>
-            <h3 class="font-serif text-2xl font-bold text-carbon mt-2 mb-2">Operaciones Simuladas</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">Prueba el flujo de transferencias y comprobantes con datos ficticios. No se mueve dinero ni se conecta con bancos.</p>
+            <span class="font-mono text-xs font-bold text-champagne">02 / TRANSFERENCIAS</span>
+            <h3 class="font-serif text-2xl font-bold text-carbon mt-2 mb-2">Todo en un solo lugar</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">Organiza tus destinatarios y revisa el resumen de cada transferencia antes de continuar.</p>
           </div>
           <div class="p-8 rounded-2xl bg-alabaster border border-gray-200/80">
             <span class="font-mono text-xs font-bold text-champagne">03 / PREFERENCIAS</span>
-            <h3 class="font-serif text-2xl font-bold text-carbon mt-2 mb-2">Alertas de Ejemplo</h3>
-            <p class="text-sm text-gray-600 leading-relaxed">Configura preferencias visuales de alertas. Esta demo no envía correos, SMS ni notificaciones reales.</p>
+            <h3 class="font-serif text-2xl font-bold text-carbon mt-2 mb-2">Tus alertas a tu manera</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">Personaliza cómo quieres consultar tus movimientos y administrar tus alertas.</p>
           </div>
         </div>
       </section>
@@ -376,16 +376,16 @@
         <div class="max-w-6xl mx-auto px-6 flex flex-col lg:flex-row items-center justify-between gap-10 bg-slateDark/85 border border-white/10 rounded-3xl p-8 sm:p-12">
           <div class="max-w-xl">
             <span class="text-xs font-bold uppercase tracking-widest text-champagne">Banca Móvil Equilibrio</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-4">Prueba el simulador móvil</h2>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-4">Tu banco, donde estés</h2>
             <p class="text-gray-300 text-sm leading-relaxed mb-6">
-              Escanea el código QR con la cámara de cualquier teléfono para abrir directamente la experiencia móvil, o prueba el simulador en pantalla.
+              Accede desde tu teléfono a una experiencia pensada para acompañarte en cada momento.
             </p>
             <div class="flex flex-wrap gap-3">
               <button onclick="openDownloadModal()" class="px-5 py-3 rounded-xl bg-white text-carbon font-bold text-xs hover:bg-gray-100 transition">
-                Configurar QR de prueba
+                Compartir acceso móvil
               </button>
               <button onclick="switchExperience('mobile')" class="px-5 py-3 rounded-xl bg-champagne text-carbon font-bold text-xs hover:bg-champagneLight transition">
-                Abrir Simulador App Ahora →
+                Abrir banca móvil →
               </button>
             </div>
           </div>
@@ -407,13 +407,13 @@
         </button>
 
         <div class="bg-white rounded-3xl border border-gray-200 p-8 sm:p-10 shadow-lg">
-          <span class="text-xs font-bold uppercase tracking-widest text-champagne">Flujo de demostración</span>
-          <h2 class="font-serif text-3xl font-bold text-carbon mt-1">Prueba la solicitud simulada</h2>
-          <p class="text-xs text-gray-500 mt-1 mb-8">No ingreses datos personales. Selecciona un diseño para ver la confirmación ficticia.</p>
+          <span class="text-xs font-bold uppercase tracking-widest text-champagne">Personalización</span>
+          <h2 class="font-serif text-3xl font-bold text-carbon mt-1">Elige tu tarjeta</h2>
+          <p class="text-xs text-gray-500 mt-1 mb-8">Selecciona un diseño para guardar tu preferencia en esta sesión.</p>
 
           <div id="onboarding-step-1" class="space-y-4">
             <div class="pt-4">
-              <label class="block text-xs font-bold uppercase tracking-wider text-carbon mb-3">Elige un diseño ficticio</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-carbon mb-3">Diseño de tarjeta</label>
               <div class="grid sm:grid-cols-3 gap-3">
                 <label class="cursor-pointer border-2 border-carbon bg-alabaster rounded-2xl p-3.5 flex flex-col justify-between transition" id="ob-card-opt-0">
                   <input type="radio" name="ob-card-choice" value="0" checked onchange="highlightOnboardingCard(0)" class="hidden" />
@@ -439,17 +439,17 @@
             </div>
 
             <button onclick="submitAccountAndCardRequest()" class="w-full mt-4 py-4 rounded-xl bg-carbon text-white font-bold text-sm hover:bg-slateDark transition shadow-lg">
-              Mostrar confirmación de prueba
+              Guardar diseño
             </button>
           </div>
 
           <div id="onboarding-success" class="hidden text-center py-6 space-y-4">
             <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold mx-auto">✓</div>
-            <h3 class="font-serif text-3xl font-bold text-carbon">Simulación completada</h3>
+            <h3 class="font-serif text-3xl font-bold text-carbon">Diseño actualizado</h3>
             <p id="onboarding-summary-text" class="text-sm text-gray-600 max-w-md mx-auto"></p>
             <div class="flex flex-wrap justify-center gap-3 pt-4">
               <button onclick="showWebSubView('portal')" class="px-6 py-3.5 rounded-xl bg-carbon text-white font-bold text-xs">
-                Probar simulador web
+                Ir a mi cuenta
               </button>
               <button onclick="switchExperience('mobile')" class="px-6 py-3.5 rounded-xl bg-champagne text-carbon font-bold text-xs">
                 Ver mi Tarjeta en App Mobile
@@ -467,35 +467,35 @@
       <div class="max-w-7xl mx-auto px-6">
         <div id="web-2fa-gate" class="max-w-md mx-auto bg-white rounded-3xl border border-gray-200 p-8 shadow-lg my-10">
           <div class="w-12 h-12 rounded-2xl bg-carbon text-champagne flex items-center justify-center font-mono font-bold text-base mb-5">2FA</div>
-          <h2 class="font-serif text-3xl font-bold text-carbon">Acceso al Simulador</h2>
-          <p class="text-xs text-gray-500 mt-1 mb-6">Usa únicamente el código ficticio 482910. No ingreses claves ni códigos reales; esto no es autenticación bancaria.</p>
-          <div class="space-y-4">
+          <h2 class="font-serif text-3xl font-bold text-carbon">Ingresa a tu banca digital</h2>
+          <p class="text-xs text-gray-500 mt-1 mb-6">Usa la clave temporal 482910 para continuar. Esta vista previa no verifica tu identidad; nunca ingreses claves reales.</p>
+          <form class="space-y-4" onsubmit="event.preventDefault(); verifyWeb2FA();">
             <div>
-              <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Titular</label>
-              <input id="web-login-user-display" type="text" value="DEMO-0000 · Usuario Demo" autocomplete="off" disabled class="w-full px-4 py-3 rounded-xl bg-gray-100 border border-gray-200 text-sm font-medium text-gray-700" />
+              <label for="web-login-user-display" class="block text-xs font-semibold text-gray-500 uppercase mb-1">ID de cliente</label>
+              <input id="web-login-user-display" type="text" value="EQ-2048-7361 · Valentina Reyes" autocomplete="off" disabled class="w-full px-4 py-3 rounded-xl bg-gray-100 border border-gray-200 text-sm font-medium text-gray-700" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Código de prueba</label>
-              <input id="web-otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="482910" autocomplete="off" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-center font-mono text-lg tracking-[0.4em] focus:outline-none focus:border-champagne" />
+              <label for="web-otp-input" class="block text-xs font-semibold text-gray-500 uppercase mb-1">Clave temporal</label>
+              <input id="web-otp-input" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="482910" autocomplete="off" required class="w-full px-4 py-3 rounded-xl border border-gray-300 text-center font-mono text-lg tracking-[0.4em] focus:outline-none focus:border-champagne" />
             </div>
-            <button onclick="document.getElementById('web-otp-input').value='482910'" class="text-xs text-champagne font-semibold hover:underline">
-              Autocompletar código de prueba (482910)
+            <button type="button" onclick="document.getElementById('web-otp-input').value='482910'" class="text-xs text-champagne font-semibold hover:underline">
+              Usar clave temporal
             </button>
-            <button onclick="verifyWeb2FA()" class="w-full py-3.5 rounded-xl bg-carbon text-white font-semibold text-sm hover:bg-slateDark transition">
-              Abrir simulador
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-carbon text-white font-semibold text-sm hover:bg-slateDark transition">
+              Iniciar sesión
             </button>
-          </div>
+          </form>
         </div>
 
         <div id="web-dashboard-content" class="hidden space-y-8">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p class="text-xs uppercase tracking-widest text-platinum font-semibold">Simulador · Datos ficticios</p>
-              <h2 class="font-serif text-3xl font-bold text-carbon" id="web-welcome-title">Hola, Usuario Demo</h2>
+              <p class="text-xs uppercase tracking-widest text-platinum font-semibold">Banca Digital · Cuenta personal</p>
+              <h2 class="font-serif text-3xl font-bold text-carbon" id="web-welcome-title">Hola, Valentina Reyes</h2>
             </div>
             <div class="flex items-center gap-3">
               <button onclick="showWebSubView('landing')" class="px-4 py-2 rounded-xl text-xs font-semibold border border-gray-300 bg-white hover:bg-gray-50">
-                ← Salir al Sitio Público
+                ← Inicio
               </button>
               <button onclick="logoutWebPortal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-red-50 text-red-600 hover:bg-red-100">
                 Cerrar Sesión
@@ -508,17 +508,17 @@
               <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-champagne/15 blur-2xl"></div>
               <div>
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-mono text-platinum">CUENTA DEMO · DEMO-0000</span>
+                  <span class="text-xs font-mono text-platinum">CUENTA CORRIENTE · •••• 2048</span>
                   <button onclick="toggleBalanceVisibility()" class="text-xs text-champagne hover:underline" id="web-eye-btn">Ocultar saldo</button>
                 </div>
                 <p class="font-mono text-4xl font-bold mt-4 tracking-tight" data-balance-display>$4.850.900</p>
                 <p class="text-xs text-emerald-400 mt-2 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Saldo de ejemplo · Simulado
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Saldo disponible
                 </p>
               </div>
               <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
                 <span class="text-platinum">Línea de Crédito: $2.000.000</span>
-                <span class="text-champagne font-mono">2FA SIMULADO</span>
+                <span class="text-champagne font-mono">SESIÓN PERSONAL</span>
               </div>
             </div>
 
@@ -541,10 +541,10 @@
                   <span>Banco Equilibrio</span>
                   <span id="web-card-tier-badge">Black Signature</span>
                 </div>
-                <p id="web-card-number-display" class="font-mono text-sm tracking-widest my-4">0000 0000 0000 0001</p>
+                <p id="web-card-number-display" class="font-mono text-sm tracking-widest my-4">•••• •••• •••• 4821</p>
                 <div class="flex justify-between items-end text-[11px]">
-                  <span data-user-card-name>USUARIO DEMO</span>
-                  <span class="font-mono">CVV ficticio: <strong class="text-champagne">000</strong></span>
+                  <span data-user-card-name>VALENTINA REYES</span>
+                  <span class="font-mono">CVV: <strong class="text-champagne">•••</strong></span>
                 </div>
               </div>
             </div>
@@ -571,7 +571,7 @@
             <div class="flex items-center gap-4">
               <label class="flex items-center gap-2.5 text-xs font-semibold text-slateDark cursor-pointer">
                 <input type="checkbox" checked class="alert-tx-toggle accent-carbon w-4 h-4" onchange="syncAlertsFromUI(this.checked, null)" />
-                <span>Alertas por Correo y SMS en cada movimiento</span>
+                <span>Avisos de nuevos movimientos</span>
               </label>
             </div>
             <div class="flex items-center gap-2 text-xs">
@@ -633,8 +633,8 @@
 
     <footer class="bg-carbon text-gray-400 text-xs py-8 border-t border-white/10">
       <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <p>© 2026 Banco Equilibrio · Prototipo de interfaz, no es una entidad financiera.</p>
-        <p class="text-platinum">Sin backend ni operaciones reales · Datos ficticios</p>
+        <p>© 2026 Banco Equilibrio · Vista previa de interfaz; no es una entidad financiera.</p>
+        <p class="text-platinum">Datos de ejemplo · Sin conexión bancaria ni operaciones reales</p>
       </div>
     </footer>
   </div>
@@ -663,7 +663,7 @@
           </div>
           <p class="text-xs uppercase tracking-widest text-platinum">Banco Equilibrio</p>
           <h2 class="font-serif text-3xl font-bold mt-1" id="mobile-lock-greeting">Hola, Usuario</h2>
-          <p class="text-xs text-gray-400 mt-1">Acceso biométrico de demostración; no se verifica tu identidad.</p>
+          <p class="text-xs text-gray-400 mt-1">Vista previa de acceso; no se verifica tu identidad.</p>
         </div>
 
         <div class="my-auto flex flex-col items-center text-center">
@@ -673,23 +673,23 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M7.864 4.243A7.5 7.5 0 0119.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 004.5 10.5a7.464 7.464 0 01-1.15 3.993m1.989 3.559A11.209 11.209 0 008.25 10.5a3.75 3.75 0 117.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a14.94 14.94 0 01-3.6 9.75m6.633-4.596a18.666 18.666 0 01-2.485 5.33"/>
             </svg>
           </div>
-          <p id="biometric-status-text" class="text-xs text-gray-300">Selecciona un método de acceso simulado</p>
+          <p id="biometric-status-text" class="text-xs text-gray-300">Selecciona un método de acceso</p>
 
           <div id="mobile-otp-box" class="hidden w-full mt-4 space-y-2">
-            <label for="mobile-otp-input" class="block text-xs text-gray-300">Código ficticio de prueba: 482910</label>
+            <label for="mobile-otp-input" class="block text-xs text-gray-300">Clave temporal: 482910</label>
             <input id="mobile-otp-input" type="text" inputmode="numeric" maxlength="6" value="482910" autocomplete="off" class="w-full py-2.5 rounded-xl bg-slateDark border border-champagne/50 text-center font-mono text-base tracking-[0.35em] text-white" />
-            <button onclick="unlockMobileApp('Código de prueba')" class="w-full py-2.5 rounded-xl bg-champagne text-carbon font-bold text-xs">Simular acceso</button>
+            <button onclick="unlockMobileApp('Clave temporal')" class="w-full py-2.5 rounded-xl bg-champagne text-carbon font-bold text-xs">Continuar</button>
           </div>
         </div>
 
         <div class="space-y-2.5">
           <button onclick="triggerBiometricAuth('Face ID')" class="w-full py-3.5 rounded-2xl bg-champagne text-carbon font-bold text-xs flex items-center justify-center gap-2.5 hover:bg-champagneLight transition shadow-lg">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3H5a2 2 0 00-2 2v4m6-6h6m4 0h-4m4 0a2 2 0 012 2v4M3 15v4a2 2 0 002 2h4m12-6v4a2 2 0 01-2 2h-4M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 005 0"/></svg>
-            Simular Face ID
+            Face ID · vista previa
           </button>
           <div class="grid grid-cols-2 gap-2.5">
             <button onclick="triggerBiometricAuth('Huella Digital')" class="py-3 rounded-2xl bg-slateDark border border-white/10 text-white font-semibold text-xs flex items-center justify-center gap-2 hover:bg-white/10 transition">
-              <span>Simular huella</span>
+              <span>Huella · vista previa</span>
             </button>
             <button onclick="document.getElementById('mobile-otp-box').classList.toggle('hidden')" class="py-3 rounded-2xl bg-slateDark border border-white/10 text-white font-semibold text-xs flex items-center justify-center gap-2 hover:bg-white/10 transition">
               <span>Clave 2FA</span>
@@ -724,14 +724,14 @@
           <div id="tab-tu-cuenta" class="mobile-tab-pane space-y-4">
             <div class="bg-carbon text-white rounded-3xl p-5 shadow-md">
               <div class="flex items-center justify-between text-xs text-platinum">
-                <span class="font-mono">N° DEMO-0000</span>
+                <span class="font-mono">N° •••• 2048</span>
                 <button onclick="toggleBalanceVisibility()" class="p-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                 </button>
               </div>
               <p class="font-mono text-3xl font-bold mt-2 tracking-tight" data-balance-display>$4.850.900</p>
               <div class="flex items-center gap-2 mt-2">
-                <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">Simulado</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">Disponible</span>
                 <span class="text-[11px] text-gray-400">Línea disp: $2.000.000</span>
               </div>
 
@@ -846,11 +846,11 @@
                       </div>
                       <div class="relative z-10 flex items-center gap-3 my-auto">
                         <div class="w-9 h-7 rounded-md bg-gradient-to-tr from-[#b8893a] via-[#f3d999] to-[#c59646] border border-amber-200/50"></div>
-                        <p id="mcard-front-digits" class="font-mono text-xs tracking-widest">0000 0000 0000 0001</p>
+                        <p id="mcard-front-digits" class="font-mono text-xs tracking-widest">•••• •••• •••• 4821</p>
                       </div>
                       <div class="relative z-10 flex items-end justify-between">
                         <span class="font-bold italic text-base leading-none">VISA</span>
-                        <span class="text-[11px] font-semibold tracking-wider uppercase" data-user-card-name>USUARIO DEMO</span>
+                        <span class="text-[11px] font-semibold tracking-wider uppercase" data-user-card-name>VALENTINA REYES</span>
                       </div>
                     </div>
 
@@ -859,11 +859,11 @@
                       <div class="px-5 space-y-2 my-auto">
                         <div>
                           <p class="text-[9px] uppercase text-platinum">Número de Tarjeta</p>
-                          <p id="mcard-number" class="font-mono text-xs tracking-widest">0000 0000 0000 0001</p>
+                          <p id="mcard-number" class="font-mono text-xs tracking-widest">•••• •••• •••• 4821</p>
                         </div>
                         <div class="flex justify-between font-mono text-xs">
-                          <div><span class="text-[9px] text-platinum block">VENCE</span><span id="mcard-exp">00/00</span></div>
-                          <div><span class="text-[9px] text-platinum block">CVV ficticio</span><span id="mcard-cvv" class="text-champagne font-bold">000</span></div>
+                          <div><span class="text-[9px] text-platinum block">VENCE</span>                          <span id="mcard-exp">••/••</span></div>
+                          <div><span class="text-[9px] text-platinum block">CVV</span><span id="mcard-cvv" class="text-champagne font-bold">•••</span></div>
                         </div>
                       </div>
                       <p class="text-[10px] text-gray-400 text-center pb-3">Toca para girar ↻</p>
@@ -933,7 +933,7 @@
           <!-- PESTAÑA 4: SERVICIOS -->
           <div id="tab-servicios" class="mobile-tab-pane hidden space-y-4">
             <h3 class="text-base font-bold text-carbon">Pago de Servicios</h3>
-            <p class="text-xs text-gray-500">Prueba pagos ficticios; no se realizará ningún cargo.</p>
+            <p class="text-xs text-gray-500">Consulta los servicios disponibles y revisa el monto antes de continuar.</p>
             <div class="grid grid-cols-2 gap-3">
               <button onclick="payUtilityService('Enel Distribución (Luz)', 42800)" class="p-4 rounded-2xl bg-white border border-gray-200 text-left hover:border-champagne transition">
                 <span class="text-xl">💡</span>
@@ -964,12 +964,12 @@
 
             <div class="bg-white rounded-3xl p-4 border border-gray-200 space-y-4">
               <div>
-                <p class="text-xs font-bold text-carbon">Preferencias de alertas (demo)</p>
-                <p class="text-[11px] text-gray-500">No se envían notificaciones reales por correo ni SMS.</p>
+                <p class="text-xs font-bold text-carbon">Preferencias de alertas</p>
+                <p class="text-[11px] text-gray-500">Tus preferencias se mantienen solo durante esta sesión.</p>
               </div>
 
               <label class="flex items-center justify-between text-xs cursor-pointer pt-2 border-t border-gray-100">
-                <span>Simular alerta por transacción</span>
+                <span>Alerta por transacción</span>
                 <input type="checkbox" checked class="alert-tx-toggle accent-carbon w-4 h-4" onchange="syncAlertsFromUI(this.checked, null)" />
               </label>
 
@@ -985,15 +985,15 @@
             <div class="bg-white rounded-3xl p-4 border border-gray-200 space-y-3 text-xs">
               <p class="font-bold text-carbon">Seguridad Biométrica</p>
               <label class="flex items-center justify-between pt-2 border-t border-gray-100">
-                <span>Simular Face ID</span>
+                <span>Face ID · vista previa</span>
                 <input type="checkbox" checked class="accent-carbon w-4 h-4" />
               </label>
               <label class="flex items-center justify-between pt-2 border-t border-gray-100">
-                <span>Simular huella digital</span>
+                <span>Huella digital · vista previa</span>
                 <input type="checkbox" checked class="accent-carbon w-4 h-4" />
               </label>
               <label class="flex items-center justify-between pt-2 border-t border-gray-100">
-                <span>2FA de demostración</span>
+                <span>Verificación adicional · vista previa</span>
                 <input type="checkbox" checked disabled class="accent-carbon w-4 h-4" />
               </label>
             </div>
@@ -1055,7 +1055,7 @@
       </div>
 
       <button onclick="closeModal('modal-download-app'); switchExperience('mobile');" class="w-full py-3.5 rounded-xl bg-champagne text-carbon font-bold text-xs hover:bg-champagneLight transition">
-        Probar Simulador App en esta Pantalla
+        Abrir banca móvil en esta pantalla
       </button>
     </div>
   </div>
@@ -1067,11 +1067,11 @@
       <div class="w-10 h-10 rounded-xl bg-carbon text-champagne flex items-center justify-center font-mono font-bold text-sm mb-3">2FA</div>
       <h3 class="font-serif text-2xl font-bold text-carbon">Autorizar Transferencia</h3>
       <p id="modal-2fa-summary" class="text-xs text-gray-600 mt-1 mb-2"></p>
-      <p class="text-xs text-amber-800 mb-3">Operación ficticia. Usa solo el código de prueba precargado; no ingreses claves reales.</p>
-      <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Código ficticio</label>
+      <p class="text-xs text-amber-800 mb-3">Vista previa local: no se moverá dinero. No ingreses claves reales.</p>
+      <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Clave temporal</label>
       <input id="tx-otp-code" type="text" inputmode="numeric" maxlength="6" value="839201" autocomplete="off" class="w-full py-2.5 rounded-xl border border-gray-300 text-center font-mono text-lg tracking-[0.35em] mb-4" />
       <button onclick="confirmPendingTransfer()" class="w-full py-3 rounded-xl bg-champagne text-carbon font-bold text-xs hover:bg-champagneLight transition">
-        Simular transferencia
+        Confirmar transferencia
       </button>
     </div>
   </div>
@@ -1082,7 +1082,8 @@
       <button onclick="closeModal('modal-receipt')" class="absolute top-4 right-4 text-gray-400 hover:text-carbon font-bold">✕</button>
       <div class="text-center border-b border-dashed border-gray-200 pb-4">
         <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xl mb-2">✓</span>
-        <h3 class="font-serif text-2xl font-bold text-carbon">Transferencia Simulada</h3>
+        <h3 class="font-serif text-2xl font-bold text-carbon">Resumen de transferencia</h3>
+        <p class="text-[11px] text-amber-800 mt-1">Vista previa local · no es una operación bancaria real</p>
         <p id="receipt-op-id" class="text-[11px] font-mono text-gray-400 mt-0.5">OP #EQ-994821</p>
       </div>
       <div id="receipt-details" class="py-4 space-y-2.5 text-xs"></div>
@@ -1102,7 +1103,7 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 relative shadow-2xl">
       <button onclick="closeModal('modal-add-contact')" class="absolute top-4 right-4 text-gray-400 hover:text-carbon font-bold">✕</button>
       <h3 class="font-serif text-2xl font-bold text-carbon mb-1">Nuevo Contacto Frecuente</h3>
-      <p class="text-xs text-amber-800 mb-4">Prueba solo con datos inventados; no ingreses nombres ni cuentas reales. Se descartan al recargar la página.</p>
+      <p class="text-xs text-amber-800 mb-4">Los cambios se guardan solo en esta sesión. No ingreses información bancaria real.</p>
       <div class="space-y-3 text-xs">
         <input id="new-contact-name" type="text" placeholder="Nombre de ejemplo" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200" />
         <select id="new-contact-bank" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white">
@@ -1112,7 +1113,7 @@
           <option value="BancoEstado">BancoEstado</option>
           <option value="Banco Equilibrio">Banco Equilibrio</option>
         </select>
-        <input id="new-contact-account" type="text" placeholder="Cuenta ficticia (ej: DEMO-1234)" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 font-mono" />
+        <input id="new-contact-account" type="text" placeholder="Número de cuenta" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 font-mono" />
         <button onclick="saveNewContact()" class="w-full py-3 rounded-xl bg-carbon text-white font-bold text-xs hover:bg-slateDark transition">
           Guardar Contacto
         </button>

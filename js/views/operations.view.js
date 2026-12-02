@@ -148,7 +148,7 @@ async function executeTransfer() {
 
     const { notifyTransactions, minBalanceThreshold } = BankingApiService.state.alerts;
     if (notifyTransactions) {
-      showToast('Alerta Email / SMS Enviada', `Cargo por ${formatCLP(receipt.amount)} registrado.`);
+      showToast('Aviso de movimiento', 'La actividad se actualizó en esta vista previa.');
     }
     if (BankingApiService.state.balance < minBalanceThreshold) {
       showToast('Alerta de Saldo Mínimo', `Tu saldo bajó de ${formatCLP(minBalanceThreshold)}.`, 'alert');
@@ -173,12 +173,13 @@ export function openReceiptModal(receipt) {
 
 export async function shareReceipt() {
   if (!lastReceipt) return;
-  const text = `Comprobante Banco Equilibrio
+  const text = `Comprobante Banco Equilibrio · Vista previa
+No acredita una transferencia bancaria.
 Op: #${lastReceipt.opId}
 Destinatario: ${lastReceipt.recipient.name}
 Monto: ${formatCLP(lastReceipt.amount)}`;
   if (navigator.share) {
-    try { await navigator.share({ title: 'Comprobante Banco Equilibrio', text }); return; } catch (_) {}
+    try { await navigator.share({ title: 'Comprobante Banco Equilibrio · Vista previa', text }); return; } catch (_) {}
   }
   await navigator.clipboard.writeText(text);
   showToast('Comprobante Copiado', 'Listo para compartir por WhatsApp o Correo.');

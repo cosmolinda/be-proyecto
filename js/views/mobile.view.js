@@ -19,13 +19,13 @@ export function unlockMobileApp(method, onUnlockCallback) {
   document.getElementById('mobile-lock-screen').classList.add('hidden');
   document.getElementById('mobile-app-shell').classList.remove('hidden');
   if (typeof onUnlockCallback === 'function') onUnlockCallback();
-  showToast(`Acceso simulado: ${method}`, 'No se realizó una autenticación real.');
+  showToast(`Acceso de vista previa: ${method}`, 'No se verificó tu identidad.');
 }
 
 export function lockMobileApp() {
   document.getElementById('mobile-lock-screen').classList.remove('hidden');
   document.getElementById('mobile-app-shell').classList.add('hidden');
-  document.getElementById('biometric-status-text').textContent = 'Selecciona un método de acceso simulado';
+  document.getElementById('biometric-status-text').textContent = 'Selecciona un método de acceso';
   document.getElementById('biometric-status-text').className = 'text-xs text-gray-300';
 }
 
@@ -83,8 +83,8 @@ export function toggleFreezeCard(isFrozen) {
   const inner = document.getElementById('mobile-card-3d-inner');
   inner.style.opacity = isFrozen ? '0.45' : '1';
   showToast(
-    isFrozen ? 'Tarjeta Congelada' : 'Tarjeta Activada',
-    isFrozen ? 'Compras bloqueadas temporalmente.' : 'Tu tarjeta virtual está operativa.'
+    isFrozen ? 'Tarjeta pausada en pantalla' : 'Tarjeta visible',
+    'Este cambio solo se muestra en la vista previa.'
   );
 }
 

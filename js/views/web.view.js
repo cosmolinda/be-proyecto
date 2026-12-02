@@ -77,13 +77,13 @@ export function submitAccountAndCardRequest() {
   document.getElementById('onboarding-step-1').classList.add('hidden');
   document.getElementById('onboarding-success').classList.remove('hidden');
   document.getElementById('onboarding-summary-text').textContent =
-    `Diseño seleccionado: ${cardName}. No se creó una cuenta ni se emitió una tarjeta; este resultado solo demuestra el flujo de la interfaz.`;
+    `Diseño seleccionado: ${cardName}. Tu preferencia se conservará durante esta sesión.`;
 
-  showToast('Prueba completada', `Se mostró la selección ficticia ${cardName}.`);
+  showToast('Diseño actualizado', `Seleccionaste ${cardName}.`);
 }
 
 export function syncUserProfileDisplays() {
-  const { userName, userRut, selectedCardIndex } = BankingApiService.state;
+  const { userName, userId, selectedCardIndex } = BankingApiService.state;
   const firstName = userName.split(' ')[0];
   const initials = userName.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
   const cardInfo = virtualCardsData[selectedCardIndex];
@@ -91,7 +91,7 @@ export function syncUserProfileDisplays() {
   document.querySelectorAll('[data-user-card-name]').forEach(el => { el.textContent = userName.toUpperCase(); });
   document.querySelectorAll('[data-user-signature]').forEach(el => { el.textContent = userName; });
 
-  document.getElementById('web-login-user-display').value = `${userRut} · ${userName}`;
+  document.getElementById('web-login-user-display').value = `${userId} · ${userName}`;
   document.getElementById('web-welcome-title').textContent = `Hola, ${userName}`;
   document.getElementById('mobile-lock-greeting').textContent = `Hola, ${firstName}`;
   document.getElementById('mobile-header-greeting').textContent = `Hola, ${firstName}`;
@@ -104,13 +104,13 @@ export function syncUserProfileDisplays() {
 export function verifyWeb2FA(onSuccessCallback) {
   const code = document.getElementById('web-otp-input').value.trim();
   if (code !== '482910') {
-    showToast('Código de prueba incorrecto', 'Usa únicamente el código ficticio 482910. No ingreses claves reales.', 'alert');
+    showToast('Clave temporal incorrecta', 'Usa la clave indicada en pantalla. No ingreses claves reales.', 'alert');
     return;
   }
   document.getElementById('web-2fa-gate').classList.add('hidden');
   document.getElementById('web-dashboard-content').classList.remove('hidden');
   if (typeof onSuccessCallback === 'function') onSuccessCallback();
-  showToast('Simulación iniciada', 'Los datos y las operaciones de esta demo son ficticios.');
+  showToast('Sesión iniciada', 'Vista previa local: no se conecta con servicios bancarios.');
 }
 
 export function logoutWebPortal() {

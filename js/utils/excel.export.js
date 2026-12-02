@@ -8,9 +8,10 @@ export function exportStatementToExcel(items, month) {
   }
 
   const rows = [
+    ['VISTA PREVIA · NO ES UN ESTADO DE CUENTA BANCARIO REAL'],
     ['BANCO EQUILIBRIO - ESTADO DE CUENTA CORRIENTE'],
-    ['Titular', BankingApiService.state.userName, 'RUT', BankingApiService.state.userRut],
-    ['Cuenta Demo', 'DEMO-0000', 'Período', month],
+    ['Titular', BankingApiService.state.userName, 'ID de cliente', BankingApiService.state.userId],
+    ['Cuenta Corriente', BankingApiService.state.accountNumber, 'Período', month],
     ['Saldo Disponible', BankingApiService.state.balance],
     [],
     ['Fecha', 'Descripción', 'Categoría', 'Tipo', 'Monto ($)']
@@ -40,6 +41,7 @@ export function exportReceiptToExcel(receipt) {
 
   const wb = XLSX.utils.book_new();
   const ws = XLSX.utils.aoa_to_sheet([
+    ['VISTA PREVIA · NO ACREDITA UNA TRANSFERENCIA BANCARIA'],
     ['COMPROBANTE DE TRANSFERENCIA - BANCO EQUILIBRIO'],
     ['Operación', receipt.opId],
     ['Fecha', receipt.date],
