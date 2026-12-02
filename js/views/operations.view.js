@@ -244,7 +244,7 @@ export function syncAlertsFromUI(txEnabled, minVal) {
   if (txEnabled !== null) {
     BankingApiService.state.alerts.notifyTransactions = txEnabled;
     document.querySelectorAll('.alert-tx-toggle').forEach(el => { el.checked = txEnabled; });
-    showToast('Preferencia Guardada', txEnabled ? 'Alertas activadas.' : 'Alertas desactivadas.');
+    showToast('Preferencia Guardada', 'La configuración se aplica durante esta sesión.');
   }
   if (minVal !== null) {
     BankingApiService.state.alerts.minBalanceThreshold = Number(minVal);
@@ -256,7 +256,7 @@ export function syncAlertsFromUI(txEnabled, minVal) {
 export function saveMinBalance(source) {
   const val = document.getElementById(source === 'web' ? 'web-min-balance-input' : 'mobile-min-balance-input').value;
   syncAlertsFromUI(null, val);
-  showToast('Umbral Actualizado', `Te avisaremos si tu saldo baja de ${formatCLP(val)}.`);
+  showToast('Umbral Actualizado', `Se mostrará un aviso en esta vista previa si el saldo baja de ${formatCLP(val)}.`);
 }
 
 export function refreshAllUI() {

@@ -5,6 +5,7 @@ import {
   showWebSubView,
   highlightOnboardingCard,
   submitAccountAndCardRequest,
+  selectWebCard,
   verifyWeb2FA,
   logoutWebPortal,
   renderWebMovements
@@ -50,6 +51,7 @@ Object.assign(window, {
   regenerateAllQRCodes,
   highlightOnboardingCard,
   submitAccountAndCardRequest,
+  selectWebCard,
   verifyWeb2FA: () => verifyWeb2FA(refreshAllUI),
   logoutWebPortal,
   renderWebMovements,

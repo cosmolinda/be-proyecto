@@ -5,6 +5,7 @@ export const BankingApiService = {
     userId: 'EQ-2048-7361',
     accountNumber: '•••• 2048',
     selectedCardIndex: 0,
+    cardFrozen: false,
     balance: 4850900,
     hideBalance: false,
     hideCard: false,

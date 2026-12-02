@@ -10,6 +10,7 @@ export function switchExperience(mode) {
   const btnMob = document.getElementById('btn-mode-mobile');
 
   if (mode === 'web') {
+    syncUserProfileDisplays();
     webEl.classList.remove('hidden');
     mobEl.classList.add('hidden');
     btnWeb.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-champagne text-carbon shadow';
@@ -83,7 +84,7 @@ export function submitAccountAndCardRequest() {
 }
 
 export function syncUserProfileDisplays() {
-  const { userName, userId, selectedCardIndex } = BankingApiService.state;
+  const { userName, userId, selectedCardIndex, cardFrozen } = BankingApiService.state;
   const firstName = userName.split(' ')[0];
   const initials = userName.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
   const cardInfo = virtualCardsData[selectedCardIndex];
@@ -99,6 +100,27 @@ export function syncUserProfileDisplays() {
 
   document.getElementById('web-card-tier-badge').textContent = cardInfo.name;
   document.getElementById('web-card-number-display').textContent = cardInfo.number;
+  const webCard = document.getElementById('web-virtual-card-box');
+  webCard.className = `relative rounded-2xl ${cardInfo.bgClass} p-5 transition-all duration-300 overflow-hidden`;
+  webCard.style.opacity = cardFrozen ? '0.45' : '1';
+  const mobileCard = document.getElementById('mobile-card-3d-inner');
+  if (mobileCard) mobileCard.style.opacity = cardFrozen ? '0.45' : '1';
+  document.querySelectorAll('.freeze-card-toggle').forEach(toggle => { toggle.checked = cardFrozen; });
+
+  [0, 1, 2].forEach(i => {
+    const button = document.getElementById(`web-card-btn-${i}`);
+    if (!button) return;
+    button.className = i === selectedCardIndex
+      ? 'px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-carbon text-white'
+      : 'px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-gray-200 text-gray-700';
+  });
+}
+
+export function selectWebCard(index) {
+  if (!virtualCardsData[index]) return;
+  BankingApiService.state.selectedCardIndex = index;
+  selectMobileCard(index);
+  syncUserProfileDisplays();
 }
 
 export function verifyWeb2FA(onSuccessCallback) {

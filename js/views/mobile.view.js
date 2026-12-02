@@ -49,6 +49,7 @@ export function selectMobileCard(index) {
   const card = virtualCardsData[index];
   if (!card) return;
 
+  BankingApiService.state.selectedCardIndex = index;
   const front = document.getElementById('mobile-card-front');
   const inner = document.getElementById('mobile-card-3d-inner');
   inner.classList.remove('is-flipped');
@@ -80,8 +81,12 @@ export function flipMobileCard() {
 }
 
 export function toggleFreezeCard(isFrozen) {
-  const inner = document.getElementById('mobile-card-3d-inner');
-  inner.style.opacity = isFrozen ? '0.45' : '1';
+  BankingApiService.state.cardFrozen = isFrozen;
+  ['mobile-card-3d-inner', 'web-virtual-card-box'].forEach(id => {
+    const card = document.getElementById(id);
+    if (card) card.style.opacity = isFrozen ? '0.45' : '1';
+  });
+  document.querySelectorAll('.freeze-card-toggle').forEach(toggle => { toggle.checked = isFrozen; });
   showToast(
     isFrozen ? 'Tarjeta pausada en pantalla' : 'Tarjeta visible',
     'Este cambio solo se muestra en la vista previa.'
